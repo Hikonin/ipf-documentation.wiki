@@ -5418,6 +5418,8 @@
 [ON_L_KEY_TUTORIAL]: function(frame, msg, argStr, argNum)
 [DRAGRECIPE_MSGBOX]: function(invItemList, makeInfo, recipeCls)
 [DRAW_EQUIP_TRADABILITY]: function(tooltipframe, invitem, yPos, mainframename)
+[DEVELOPERCONSOLE_SETTINGS]:  table {
+} // [DEVELOPERCONSOLE_SETTINGS]
 [SCR_GET_SKL_READY_RF]: function(skill)
 [config]:  table {
     [SetOtherEffectTransparency]: function()
@@ -25649,6 +25651,8 @@
 [DEVELOPERCONSOLEINTELLISENSE_ON_INIT]: function(addon, frame)
 [SCR_GET_PatronSaint_Raito2]: function(skill)
 [ON_OPEN_JOB_SELECT_GUIDE]: function(frame)
+[DEVELOPERCONSOLE_LOG]:  table {
+} // [DEVELOPERCONSOLE_LOG]
 [DEVELOPERCONSOLE_SETTINGSLOADED]: boolean = true
 [print_OLD]: function()
 [HOUSING_PROMOTE_POST_INIT]: function(frame)
@@ -32388,7 +32392,7 @@
     [EXP_ANCIENT]: number = 2
 } // [gePetXP]
 [DRAW_ETC_RECIPE_NEEDITEM_TOOLTIP]: function(tooltipframe, invitem, ypos, mainframename)
-[skillObj]: userdata = Object: 000000010437FEC8
+[skillObj]: userdata = Object: 000000009F6AA3C8
 [SCR_Get_Bewitch_Ratio]: function(skill)
 [ON_BEAUTYSHOP_PURCHASED_HAIR_LIST]: function(frame, msg, strArg, numArg)
 [GET_GLOBAL_XY]: function(ctrl)
