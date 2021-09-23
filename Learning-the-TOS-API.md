@@ -24,6 +24,7 @@ A table is like a map in OOP. It has a key and a value. It can also be used as a
 ## Messages vs Hooks
 Most addons are developed with two different approaches: Messages and Hooks, and they serve as the primary entry point of your addon.
 
+### Messages
 Messages are synonymous to a typical event driven architecture. When an event happens, a message is broadcasted. And all functions that are listening to that message will get invoked.
 ```
     addon:RegisterMsg('TARGET_SET', 'MYFUNC_ON_TARGET_SET');
@@ -45,6 +46,31 @@ Tree of Savior broadcasts the `TARGET_SET` message whenever the user locks on to
 We can use this system to broadcast custom messages using ```addon:BroadMsg(args)```, and also listen to messages by ```addon:RegisterMsg(args)``` or ```addon:RegisterOpenOnlyMsg(args)```. The difference between `RegisterMsg` and `RegisterOpenOnlyMsg` is not known.
 
 
+### Hooks
 Hooks are more of a hacky workaround. I'm not sure if this is how lua works in general, but the way it works in TOS is that all lua functions are stored in the global table. Let's say that there is a function that IMC created, called `FUNCTION_DEVELOPED_BY_IMC`, and it is internally invoked, let's say when your character receives damage. When your character receives damage, the invocation code will check the global table for a function named `FUNCTION_DEVELOPED_BY_IMC`, and tell it to run. 
 
 As mentioned earlier, a table is like a Map in OOP. In this case, the key is `FUNCTION_DEVELOPED_BY_IMC` function name, and the value is the actual function. However, as with all maps, you can replace a value of an entry in a map as long as you know the key. Thus, we can replace the function behind `FUNCTION_DEVELOPED_BY_IMC` function name to whatever function you want.
+
+The addon community utilizes hooks by
+```
+   local originalFunction = _G["NAME_OF_FUNCTION"];
+   _G["NAME_OF_FUNCTION"] = myNewFunction;
+   _G["NAME_OF_FUNCTION_OLD"] = originalFunction;
+```
+The convention is to move the original function to a new key in `_G` by appending `"_OLD"` at the end of the original key, and insert our hook function into the original key.
+We still need a reference to the original function because the original function contains important code for the game.
+For instance, `'QUICKSLOTNEXPBAR_SLOT_USE'` is a global function that is invoked when a user presses a skill hotkey. If we simply replace the function with our own, every time a user presses a skill hotkey, our own function will run instead. However, the original function no longer runs - thus our character no longer uses skills because we suppressed the actually logic behind a hotkey key press.
+
+Thus, when using hooks, it is important that we callback the original function to preserve the original action of the function.
+
+```
+init code ...
+   local originalFunction = _G["NAME_OF_FUNCTION"];
+   _G["NAME_OF_FUNCTION"] = myNewFunction;
+   _G["NAME_OF_FUNCTION_OLD"] = originalFunction;
+
+function myNewFunction()
+    -- do stuff
+    NAME_OF_FUNCTION_OLD(); -- invoke original function
+end
+```
