@@ -98,39 +98,7 @@ CAST_BEGIN | RegisterMsg | frame, msg, argStr, argNum | castingbar.lua
 CAST_ADD | RegisterMsg | frame, msg, argStr, argNum | castingbar.lua
 CAST_END | RegisterMsg | frame, msg, argStr, argNum | castingbar.lua
 DYNAMIC_CAST_BEGIN | RegisterMsg | frame, msg, argStr, maxTime, isVisivle | castingbar.lua
-DYNAMIC_CAST_END | RegisterMsg | frame, msg, argStr, maxTime, isVisivle<br>frame, msg, str, arg)
-	frame:ShowWindow(0);
-end
-
-function ON_CELL_CASTING_START(frame, msg, str, maxTime)
-
-	local timeGauge = GET_CHILD(frame, "timeGauge", "ui::CGauge");
-	timeGauge:SetPoint(0, 100);
-	timeGauge:SetPointWithTime(100, maxTime);
-
-	frame:ShowWindow(1);
-	frame:SetDuration(maxTime);
-end
-
-function ON_CELL_REMAIN_COUNT(frame, msg, str, cellCount)
-
-	local cellText = GET_CHILD(frame, "cellText", "ui::CRichText");
-	cellText:SetTextByKey("remainCell", cellCount | castingbar.lua<br>cellselect.lua
-CASUAL_GAMBLE_ITEM_GET | RegisterMsg | frame, msg, itemid, itemCount | casualgamble.lua
-CELL_CASTING_START | RegisterMsg | frame, msg, str, maxTime)
-
-	local timeGauge = GET_CHILD(frame, "timeGauge", "ui::CGauge");
-	timeGauge:SetPoint(0, 100);
-	timeGauge:SetPointWithTime(100, maxTime);
-
-	frame:ShowWindow(1);
-	frame:SetDuration(maxTime);
-end
-
-function ON_CELL_REMAIN_COUNT(frame, msg, str, cellCount)
-
-	local cellText = GET_CHILD(frame, "cellText", "ui::CRichText");
-	cellText:SetTextByKey("remainCell", cellCount | cellselect.lua
+DYNAMIC_CAST_END | RegisterMsg | frame, msg, argStr, maxTime, isVisivle<br>frame, msg, str, arg | cellselect.lua
 CHAIN_SKILL_SET | RegisterMsg | frame, msg, str, arg, info | chainskill.lua
 UI_CHALLENGE_MODE_TOTAL_KILL_COUNT | RegisterMsg | frame, msg, str, arg | challenge_mode.lua
 FIELD_DUNGEON_KILL_COUNT | RegisterMsg |  | challenge_mode.lua
