@@ -16,3 +16,9 @@ So the next step was to dump globals. I created a [script](https://github.com/me
 * https://github.com/NoctisCepheus/ToS-Addons-Cepheus/blob/master/function_afterRebuild.lua
 But I decided that this information might be out of date and I wanted to build a full dump for myself, resulting in the above global dump.
 
+## Understanding "objects"
+I'm fairly new to lua, and my background is majorly in OOP. Thus understanding the difference between a table and userdata initially took some time.
+
+A table is like a map in OOP. It has a key and a value. It can also be used as an array, which is fairly straightforward. You can retrieve many data from the global table, especially from places like the `session` table within `_G`. The tables contain many `getter` functions that usually return you values you expect. However, when handling more complex types (basically almost everything that is not the an object's ID), you will start working with [userdata](https://www.lua.org/pil/28.1.html). `userdata` is an arbitrary data type that is passed between C/C++ code and lua. And considering that low-level languages like C and C++ work with memory addresses rather than objects, types, and references, `userdata` is basically just a pointer to memory. Thus, it becomes impossible to know what fields and values are exposed by `userdata` objects, and you are basically stuck with a blackbox. 
+
+... work in progress
