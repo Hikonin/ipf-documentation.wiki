@@ -2,7 +2,7 @@ Even as an experienced developer, coding without API documentation is tough. It'
 
 When I started addon development, I spent a ton of time just trying to figure out how to get even the most basic of functions working, until I hit a hard stop. At that point, I decided that I'm not an efficient developer without the necessary documentation resources. So I started on my first big attempt at doing a code analysis.
 
-## Dumping ipf source
+## Dumping .ipf source
 https://github.com/meldavy/tos-ipf
 
 First things first is doing a source dump. I created a simple application which loops through all IPFs and extracts the lua and xml file using IPFUnpacker. This gives a good starting point of being able to open up the source dump in an IDE and being doing a bunch of ctrl+F to search for interesting lines of code. 
@@ -20,6 +20,20 @@ But I decided that this information might be out of date and I wanted to build a
 I'm fairly new to lua, and my background is majorly in OOP. Thus understanding the difference between a table and userdata initially took some time.
 
 A table is like a map in OOP. It has a key and a value. It can also be used as an array, which is fairly straightforward. You can retrieve many data from the global table, especially from places like the `session` table within `_G`. The tables contain many `getter` functions that usually return you values you expect. However, when handling more complex types (basically almost everything that is not the an object's ID), you will start working with [userdata](https://www.lua.org/pil/28.1.html). `userdata` is an arbitrary data type that is passed between C/C++ code and lua. And considering that low-level languages like C and C++ work with memory addresses rather than objects, types, and references, `userdata` is basically just a pointer to memory. Thus, it becomes impossible to know what fields and values are exposed by `userdata` objects, and you are basically stuck with a blackbox. And the best way to learn how these blackbox objects work is by looking at IMC's code!
+
+## Basic Addon Anatomy
+A TOS Addon consists primarily of a few parts:
+* Initialization
+* Functions (our code)
+    * Entry points:
+        * Messages
+        * Hooks
+        * Other forms of invocation
+* XML
+* UI
+
+Inside this particular page of the wiki, I will be going over only the core fundamental parts: Initialization, Messages, and Hooks.
+UI and XML will be explained separately in its own page (and I'm also learning addon UI apis so I don't currently have the expertise for a writeup), and I will share other commonly used functions in separate cookbook page.
 
 ## Messages vs Hooks
 Most addons are developed with two different approaches: Messages and Hooks, and they serve as the primary entry point of your addon.
@@ -74,3 +88,24 @@ function myNewFunction()
     NAME_OF_FUNCTION_OLD(); -- invoke original function
 end
 ```
+
+## Initialization
+Without going too deep into the lua language and variable scopes etc, the last bit of an addon anatomy that I would like to go over in this page is the initialization.
+The best explanation (which barely contains any explanation) that I could find was from a [Japanese blog](http://laxmi759.blog.fc2.com/blog-entry-180.html) I found through google. But basically, you want an init method that follows this addon convention:
+```
+-- third party addon conventional boilerplate
+local author = 'yourname'
+local addonName = 'youraddon'
+_G['ADDONS'] = _G['ADDONS'] or {}
+_G['ADDONS'][author] = _G['ADDONS'][author] or {}
+_G['ADDONS'][author][addonName] = _G['ADDONS'][author][addonName] or {}
+local g = _G['ADDONS'][author][addonName]
+
+function <ADDON_NAME>_ON_INIT(addon, frame)
+    g.addon = addon;
+    g.frame = frame;
+    -- register hooks and messages here
+end
+```
+
+I'm pretty sure you can register hooks and messages outside of an `ON_INIT` method, but there might be some danger there where resource loading is not properly guaranteed (for instance the `addon` userdata used to register to a message might not be available at the time of that scope), so it is typical to put addon initialization code within `ON_INIT`. I am not sure how TOS's internal loader searches for `ON_INIT` functions, but I guess that's just how it works.
