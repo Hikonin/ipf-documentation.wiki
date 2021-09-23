@@ -19,6 +19,32 @@ But I decided that this information might be out of date and I wanted to build a
 ## Understanding "objects"
 I'm fairly new to lua, and my background is majorly in OOP. Thus understanding the difference between a table and userdata initially took some time.
 
-A table is like a map in OOP. It has a key and a value. It can also be used as an array, which is fairly straightforward. You can retrieve many data from the global table, especially from places like the `session` table within `_G`. The tables contain many `getter` functions that usually return you values you expect. However, when handling more complex types (basically almost everything that is not the an object's ID), you will start working with [userdata](https://www.lua.org/pil/28.1.html). `userdata` is an arbitrary data type that is passed between C/C++ code and lua. And considering that low-level languages like C and C++ work with memory addresses rather than objects, types, and references, `userdata` is basically just a pointer to memory. Thus, it becomes impossible to know what fields and values are exposed by `userdata` objects, and you are basically stuck with a blackbox. 
+A table is like a map in OOP. It has a key and a value. It can also be used as an array, which is fairly straightforward. You can retrieve many data from the global table, especially from places like the `session` table within `_G`. The tables contain many `getter` functions that usually return you values you expect. However, when handling more complex types (basically almost everything that is not the an object's ID), you will start working with [userdata](https://www.lua.org/pil/28.1.html). `userdata` is an arbitrary data type that is passed between C/C++ code and lua. And considering that low-level languages like C and C++ work with memory addresses rather than objects, types, and references, `userdata` is basically just a pointer to memory. Thus, it becomes impossible to know what fields and values are exposed by `userdata` objects, and you are basically stuck with a blackbox. And the best way to learn how these blackbox objects work is by looking at IMC's code!
 
-... work in progress
+## Messages vs Hooks
+Most addons are developed with two different approaches: Messages and Hooks, and they serve as the primary entry point of your addon.
+
+Messages are synonymous to a typical event driven architecture. When an event happens, a message is broadcasted. And all functions that are listening to that message will get invoked.
+```
+    addon:RegisterMsg('TARGET_SET', 'MYFUNC_ON_TARGET_SET');
+    addon:RegisterMsg('TARGET_UPDATE', 'MYFUNC_ON_TARGET_UPDATE');
+```
+Tree of Savior broadcasts the `TARGET_SET` message whenever the user locks on to a new target, and `TARGET_UPDATE` is broadcasted when the current target changes. We utilize the addon API which looks like follows (snippet from global dump)
+```
+[imcAddOn]:  table {
+    [BroadMsg]: function()
+    [CAddOn]:  table {
+        [__name]: string = imcAddOn::CAddOn
+        [RegisterOpenOnlyMsg]: function()
+        [tolua_ubox]:  table {
+        } // [tolua_ubox]
+        [RegisterMsg]: function()
+    } // [CAddOn]
+} // [imcAddOn]
+```
+We can use this system to broadcast custom messages using ```addon:BroadMsg(args)```, and also listen to messages by ```addon:RegisterMsg(args)``` or ```addon:RegisterOpenOnlyMsg(args)```. The difference between `RegisterMsg` and `RegisterOpenOnlyMsg` is not known.
+
+
+Hooks are more of a hacky workaround. I'm not sure if this is how lua works in general, but the way it works in TOS is that all lua functions are stored in the global table. Let's say that there is a function that IMC created, called `FUNCTION_DEVELOPED_BY_IMC`, and it is internally invoked, let's say when your character receives damage. When your character receives damage, the invocation code will check the global table for a function named `FUNCTION_DEVELOPED_BY_IMC`, and tell it to run. 
+
+As mentioned earlier, a table is like a Map in OOP. In this case, the key is `FUNCTION_DEVELOPED_BY_IMC` function name, and the value is the actual function. However, as with all maps, you can replace a value of an entry in a map as long as you know the key. Thus, we can replace the function behind `FUNCTION_DEVELOPED_BY_IMC` function name to whatever function you want.
