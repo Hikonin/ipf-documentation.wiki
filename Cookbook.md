@@ -1,6 +1,6 @@
 ### Table of Contents
 * [Playing visual and audio effects](#playing-visual-and-audio-effects)
-* [Running a polling task, timer based task, or time-based task](#)
+* [Running a polling task, timer based task, or time-based task](#running-asynchronous-time-based-logic)
 # Playing visual and audio effects
 Often times you might want to create an addon that alerts the user about something using a visual or audio effect.
 The two APIs that seem to work for this is:
