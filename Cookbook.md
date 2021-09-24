@@ -27,3 +27,6 @@ While playing sound effect is fairly simple due to it only receiving a single pa
 * `x` rotation in x axis
 * `y` rotation in y axis
 * `z` rotation in z axis
+
+Additional resources to study:
+* Most information about effect playing comes from [reaction.lua](https://github.com/meldavy/tos-ipf/blob/main/extract/script_client.ipf/reaction/reaction.lua). However, I have yet to understand the full depth of playing a visual effect. For instance, I have still not been able to successfully invoke `effect.PlayGroundEffect()`.
