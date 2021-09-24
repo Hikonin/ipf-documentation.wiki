@@ -103,6 +103,8 @@ Note that we called our function `HELLOWORLD_ON_BUFF_ADD` rather than something 
 
 ## Wrapping up
 This quick tutorial showed how you can create an addon and listen to a system message. Did you not that `argNum` in the `BUFF_ADD` event is the buff class ID? 
-https://handtos.mochisuke.jp/ is a good database that contains metadata including classIDs of various entities, including buffs. ID 2222 and 2106 are buff IDs to Dragoon Helmet.
-With this information, what if we instead listend to `BUFF_REMOVE(frame, msg, argStr, argNum)`?
+
+https://handtos.mochisuke.jp/ is a good database that contains metadata including classIDs of various entities, including buffs. 
+
+ID 2222 and 2106 are buff IDs to Dragoon Helmet. With this information, what if we instead listend to `BUFF_REMOVE(frame, msg, argStr, argNum)`?
 We would be able to develop an addon that fires a system message when our dragoon helmet gets removed in PVP, or when its buff duration runs out, telling us to re-cast the skill! Thus, even with very minimal knowledge on how various TOS data tables and userdata structs work, we can easily start making useful addons!
