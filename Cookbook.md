@@ -1,6 +1,6 @@
 ### Table of Contents
 * [Playing visual and audio effects](#playing-visual-and-audio-effects)
-
+* [Running a polling task, timer based task, or time-based task](#)
 # Playing visual and audio effects
 Often times you might want to create an addon that alerts the user about something using a visual or audio effect.
 The two APIs that seem to work for this is:
@@ -33,3 +33,9 @@ While playing sound effect is fairly simple due to it only receiving a single pa
 
 Additional resources to study:
 * Most information about effect playing comes from [reaction.lua](https://github.com/meldavy/tos-ipf/blob/main/extract/script_client.ipf/reaction/reaction.lua). However, I have yet to understand the full depth of playing a visual effect. For instance, I have still not been able to successfully invoke `effect.PlayGroundEffect()`.
+
+# Running asynchronous time based logic
+There are a couple known approaches that are used to implement time based logic, each with specific advantages
+* [timer](https://github.com/JTosAddon/JTosAddonWiki/wiki/timer) - used to trigger a task on a set interval. Can stop on demand. Disadvantage is that each timer is a singleton, but if you really do need more than a few timers, there might be a better approach to design your addon.
+* `FPS_UPDATE` - a system message that is broadcasted almost on every frame. Thus if you need a process that needs to constantly check for a certain condition, and if you need a very fine grain frequency, you can register to the `FPS_UPDATE` message. Within the game client, this message [is used to update FPS text](https://github.com/meldavy/tos-ipf/blob/main/extract/addon.ipf/fps/fps.lua#L15). But many addons use it as a good-for-almost-everything hook.
+* `ReserveScript(funcName, delay)` - used to invoke a function on a [delay](https://github.com/meldavy/tos-ipf/blob/main/extract/addon.ipf/attendance/attendance.lua#L238). Since we do not have mechanisms to sleep or wait without completely freezing the game, `ReserveScript` is the defacto method of scheduling an invocation of a function. This can also be used recursively for times when you need to poll or repeat a process a few times with a small delay in between. But too many recursion can stack overflow so such conditions must be used with care.
