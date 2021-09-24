@@ -61,7 +61,7 @@ Tree of Savior broadcasts the `TARGET_SET` message whenever the user locks on to
 ```
 We can use this system to broadcast custom messages using ```addon:BroadMsg(args)```, and also listen to messages by ```addon:RegisterMsg(args)``` or ```addon:RegisterOpenOnlyMsg(args)```. The difference between `RegisterMsg` and `RegisterOpenOnlyMsg` is not known.
 
-To figure out what messages are available, I also had to do a dump. I wrote a quick script that reads through all lua code, and uses some simple regex to extract all messages and their usages (link to the dump above)
+To figure out what messages are available, I also had to do a dump. I wrote a [quick script](https://github.com/meldavy/tos-ipf/tree/main/MessageDump/src) that reads through all lua code, and uses some simple regex to extract all messages and their usages (link to the dump above)
 
 ### Hooks
 Hooks are more of a hacky workaround. I'm not sure if this is how lua works in general, but the way it works in TOS is that all lua functions are stored in the global table. Let's say that there is a function that IMC created, called `FUNCTION_DEVELOPED_BY_IMC`, and it is internally invoked, let's say when your character receives damage. When your character receives damage, the invocation code will check the global table for a function named `FUNCTION_DEVELOPED_BY_IMC`, and tell it to run. 
