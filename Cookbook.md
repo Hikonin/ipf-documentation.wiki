@@ -1,4 +1,4 @@
-###### Table of Contents
+##### Table of Contents
 * [Playing visual and audio effects](#playing-visual-and-audio-effects)
 
 # Playing visual and audio effects
