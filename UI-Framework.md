@@ -16,10 +16,10 @@ As discussed in my [LUA vs XML writeup](https://github.com/meldavy/ipf-documenta
   * [SlotSet](#slotset)
   * [ListBox](#listbox)
   * [DropList](#droplist)
-  * [Indicator](#indicator)
-  * [TooltipFrame](#tooltipframe)
   * [Button](#button)
   * [Picture](#picture)
+  * [SlideBar](#slidebar)
+  * [Gauge](#gauge)
   * [Other](#other)
 
 # Frame
