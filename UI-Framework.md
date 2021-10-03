@@ -1,5 +1,27 @@
 As discussed in my [LUA vs XML writeup](https://github.com/meldavy/ipf-documentation/wiki/Drawing-UI-XML-vs-LUA), creating UI elements through LUA is much easier to experiment with and debug, thus the rest of this page is explained using controls created through LUA.
 
+- [Frame](#frame)
+  * [Common](#common)
+  * [Casting](#casting)
+  * [UserValue](#uservalue)
+  * [String formatting](#string-formatting)
+  * [EventScript](#eventscript)
+- [Controls](#controls)
+  * [AddonTimer](#addontimer)
+  * [RichText](#richtext)
+  * [CheckBox](#checkbox)
+  * [RadioButton](#radiobutton)
+  * [Icon](#icon)
+  * [Slot](#slot)
+  * [SlotSet](#slotset)
+  * [ListBox](#listbox)
+  * [DropList](#droplist)
+  * [Indicator](#indicator)
+  * [TooltipFrame](#tooltipframe)
+  * [Button](#button)
+  * [Picture](#picture)
+  * [Other](#other)
+
 # Frame
 Refer to https://github.com/meldavy/ipf-documentation/wiki/Drawing-UI-XML-vs-LUA for Frame documentation
 
