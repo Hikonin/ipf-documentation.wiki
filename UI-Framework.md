@@ -391,7 +391,21 @@ A button is usually incredibly simple. Most buttons operate by setting `SetEvent
 
 A lot of issues that happen in the software industry is when a button is rapidly clicked twice in succession. In the good ol' days, iOS and Android apps crashed if successive button clicks were not handled properly. Similar thing happens in TOS too. If you have a script that runs on button click but you don't want it to happen too quickly in rapid succession, the best tip is to set `hittest` to `0`, then do `ReserveScript()` to set `hittest` of the button back to `1` after a short delay to prevent the button from being clicked twice really fast.
 
-## TooltipFrame
 ## Picture
+### Example Usage
+```
+picture:SetImage("questinfo_return");
+picture:SetEventScript(ui.LBUTTONUP, "QUESTION_QUEST_WARP");
+picture:SetEventScriptArgNumber(ui.LBUTTONUP, questIES.ClassID);
+picture:EnableHitTest(1);
+picture:SetAngleLoop(-3); -- I think this accomplishes a constant spinning effect
+picture:SetAngle(angle);  -- rotates the picture
+```
+
+### Note
+A Picture control is most likely set with an image. An image is defined under `/ui.ipf` container. See [baseskinset.xml](https://github.com/meldavy/tos-ipf/blob/main/extract/ui.ipf/baseskinset/baseskinset.xml#L7669) for examples. Image can be png or tga.
+
+I recommend checking out my [Banderilla addon](https://github.com/meldavy/tos-addons/tree/main/banderilla) to see how custom images are packaged into an addon.
+
 ## Other
 For usage of other controls not listed above, the best thing you can do is search for usage examples in the [ipf dump](https://github.com/meldavy/tos-ipf/tree/main/extract).
