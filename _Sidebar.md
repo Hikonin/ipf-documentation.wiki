@@ -1,6 +1,7 @@
 # Table of Contents
 * [Home](https://github.com/meldavy/ipf-documentation/wiki)
 * [Cookbook (non-ui related)](https://github.com/meldavy/ipf-documentation/wiki/Cookbook)
+* [Drawing UI XML vs LUA](https://github.com/meldavy/ipf-documentation/wiki/Drawing-UI-XML-vs-LUA)
 
 # References
 * [Globals lua dump](https://github.com/meldavy/ipf-documentation/wiki/Tree-of-Savior-lua-Global-dump)
