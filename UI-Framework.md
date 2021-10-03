@@ -426,5 +426,74 @@ Slidebar is usually declared in XML with a `SlideScp` attribute, a function that
 
 To get something like the `camcon` addon working, I think you will need to declare your slidebars through xml unfortunately.
 
+## Gauge
+### Example Usage
+```lua
+	local gauge = ctrlset:CreateOrGetControl('gauge', 'gauge_'..i, startx, y, 200, 40);
+	AUTO_CAST(gauge);
+
+	local curcnt = sObj["QuestInfoValue" .. i];
+	local needcnt = sObj["QuestInfoMaxCount" .. i];
+
+	gauge:SetPoint(curcnt, needcnt);
+	gauge:AddStat('%v/%m');
+	gauge:SetStatFont(0, 'white_12_ol');
+	gauge:SetStatOffset(0, -3, -2);
+	gauge:SetStatAlign(0, ui.CENTER_HORZ, ui.CENTER_VERT);
+```
+
+### Documentation
+```
+    [CGauge]:  table {
+        [__name]: string = ui::CGauge
+        [tolua_ubox]:  table {
+        } // [tolua_ubox]
+        [SetCellPoint]: function()
+        [SetDrawFillPoint]: function()
+        [IsBlinking]: function()
+        [SetPointWithTime]: function()
+        [SetPoint]: function()
+        [GetCurPoint]: function()
+        [SetCautionBlink]: function()
+        [GetStat]: function()
+        [IsTimeProcessing]: function()
+        [SetBlink]: function()
+        [SetTotalTime]: function()
+        [StopTimeProcess]: function()
+        [SetBarImageName]: function()
+        [SetModeByExport]: function()
+        [SetInverse]: function()
+        [ReleaseBlink]: function()
+        [SetProgressStyle]: function()
+        [AddTotalTime]: function()
+        [ReleaseCautionBlink]: function()
+        [SetStatAlign]: function()
+        [SetStatOffset]: function()
+        [SetBarColor]: function()
+        [SetStatFont]: function()
+        [GetDestPoint]: function()
+        [SetProgressSound]: function()
+        [SetProcessMode]: function()
+        [SetDrawStyle]: function()
+        [AddStat]: function()
+        [SetMaxPointWithTime]: function()
+        [SetMaxPoint]: function()
+        [ShowStat]: function()
+        [SetTextAlign]: function()
+        [GetMaxPoint]: function()
+        [SetTextStat]: function()
+        [SetCurPoint]: function()
+    } // [CGauge]
+```
+
+### Notes
+```lua
+gauge:SetPoint(currentVal, maxVal);
+```
+
+The most important part of a gauge is the `SetPoint()` method. The rest of the functions are primarily used for visually displaying the gauge. But for simple gauges, all of the gauge functions are pointless (no pun intended) except for `SetPoint()`.
+
+You'll most likely be using gauges with skins, and I recommend you check out my [Banderilla addon](https://github.com/meldavy/tos-addons/tree/main/banderilla) source for an example.
+
 ## Other
 For usage of other controls not listed above, the best thing you can do is search for usage examples in the [ipf dump](https://github.com/meldavy/tos-ipf/tree/main/extract).
