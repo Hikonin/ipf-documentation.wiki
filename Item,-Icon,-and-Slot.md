@@ -241,6 +241,21 @@ You can convert a GUID back into an invItem through:
 session.GetInvItemByGuid(guid)
 ```
 
+## Class
+Often times you might run into the situation where you have an item type (ClassID) but you don't actually possess the item in your inventory. Thus, to get metadata of the item, you need to get the `Class` object:
+
+```lua
+local itemCls = GetClassByType("Item", classID)
+```
+
+This is also useful when you just want more information about an item, such as if it is an equipment or consumable.
+
+It can also be used when you want to get the image of an item to set on a slot, even if you don't possess the item:
+```
+local img = itemCls.Icon;
+SET_SLOT_IMG(slot, img);
+```
+
 # Icon and IconInfo
 When using an item from the inventory, or from your hotkey, or from any other slot, (which quite frankly is the only way to use skills and items), you will quite often interact with Icon and IconInfo. When you also interact with other windows such as the Awakening (itemdungeon) window, or when using Sandra for rerolling random options, first party code does not usually "keep track" of a reference to an item as a local variable, and instead relies on getting an ItemInfo from an Icon, which comes from a Slot.
 
