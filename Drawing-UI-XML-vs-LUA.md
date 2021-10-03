@@ -93,6 +93,22 @@ Attribute | Description
 `frameskin` | Skin used for the frame. There will probably be an associated .tga file
 `visible` | Frame is displayed. Use `frame:ShowWindow(0 or 1)` to programmatically set visibility. This seems to force frame visibility to `1` even when unwanted sometimes. I recommend always setting to `false` in XML, and programmatically set to true `ON_INIT` if you want frame to always be visible.
 `alwaysVisible` | When set to `true`, addon stays visible during cutscenes. Should usually be set to `false`.
-`hideable` | When set to `false`, frame cannot be hidden by `frame:ShowWindow(0)`
+`hideable` | Not sure. Supposed to prevent `frame:ShowWindow(0)` but it seems to be hiding frames fine.
 `closebutton` | When set to `true` a close button is displayed on title bar. But this should not be used, explained right below:
 titlebar related stuff | Titlebar is a control?ish thing usually only used by NPC dialog. Most, if not all, frames, including frames that seem to have title, like Inventory, also does not use a frame's titlebar attributes. Should always be set to false. `drawtitlebar` and `drawtitlebarframe` are some of those examples.
+
+## Create a base frame
+When you look at many first party and third party addon.xml files, you may be quite overwhelmed at all of the different attributes and properties that just seem to make no sense. And my advice is just set everything to `false`, or just don't declare anything at all.
+
+```xml
+<uiframe name="myaddon" x="0" y="0" width="0" height="0">
+    <draw drawtitlebar="false"/>
+    <option visible="false" alwaysVisible="false" closebutton="false" hideable="false" moveable="true"/>
+    <input hittestframe="true/>
+    <layer layerlevel="10"/>
+    <controls>
+    </controls>
+</uiframe>
+```
+
+The above is in my opinion, the standard XML of all addons that should not introduce any unwanted behavior. And I recommend only making modifications to the frame's properties through code in `ON_INIT` rather than in the XML to emphasize that you want to deviate from the recommended baseline options.
