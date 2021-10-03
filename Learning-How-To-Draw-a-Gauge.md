@@ -191,11 +191,11 @@ I learned to use the timer from [JTos Addon Wiki](https://github-com.translate.g
 And with this, I had a working gauge addon. Except I had one small problem. The gauge color was purple and I didn't like it.
 
 ## Skinning the addon
-```
+```xml
 <gauge name="banderillaGauge" rect="0 0 187 50" margin="42 6 0 0" layout_gravity="left top" skin="necronomicon_amount" drawlastpoint="true" ratewidth="true" text1="{s13}%v{/}" textalign1="center center" textfont1="quickiconfont" textoffset1="0 0" hittest="false"/>
 ```
 Based on the attributes of our gauge control, we see that the skin is `necronomicon_amount`. Doing a search in the ipf dump lead me to this:
-```
+```xml
 		<skin name="poisonpot_amount" texture="\skin\HUD.tga">
 			<img name="bgleft" imgrect="558 73 1 21"/>
 			<img name="bgmiddle" imgrect="559 73 185 21"/>
@@ -264,7 +264,7 @@ Then based on what was in the `<skin>` xml, I made my own xml file:
 </skinset>
 ```
 Now I replaced the original `<gauge>` control's skin value (note the `banderilla_gauge_yellow` value)
-```
+```xml
 <gauge name="banderillaGauge" rect="0 0 187 50" margin="42 6 0 0" layout_gravity="left top" skin="banderilla_gauge_yellow" drawlastpoint="true" ratewidth="true" text1="{s13}%v{/}" textalign1="center center" textfont1="quickiconfont" textoffset1="0 0" hittest="false"/>
 ```
 And then finally, searched for `SetSkin` in the code dump which led me to the following code:
