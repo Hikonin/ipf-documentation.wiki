@@ -91,9 +91,8 @@ Attribute | Description
 `layerlevel` | Z position of the frame. Higher value means it will be displayed over other frames with lower value.
 `drawframe` | Frame is not shown if `false`
 `frameskin` | Skin used for the frame. There will probably be an associated .tga file
-`visible` | Frame is displayed. Use `frame:ShowWindow(0 or 1)` to programmatically set visibility
+`visible` | Frame is displayed. Use `frame:ShowWindow(0 or 1)` to programmatically set visibility. This seems to force frame visibility to `1` even when unwanted sometimes. I recommend always setting to `false` in XML, and programmatically set to true `ON_INIT` if you want frame to always be visible.
 `alwaysVisible` | When set to `true`, addon stays visible during cutscenes. Should usually be set to `false`.
 `hideable` | When set to `false`, frame cannot be hidden by `frame:ShowWindow(0)`
-`autoopen` | When set to `true`, frame is forced to `ShowWindow(1)` state on various events (such as speak to NPC). Usually if you want fine control over when your addon should be visible and not visible, `autoopen` should NOT be set to `true`
 `closebutton` | When set to `true` a close button is displayed on title bar. But this should not be used, explained right below:
 titlebar related stuff | Titlebar is a control?ish thing usually only used by NPC dialog. Most, if not all, frames, including frames that seem to have title, like Inventory, also does not use a frame's titlebar attributes. Should always be set to false. `drawtitlebar` and `drawtitlebarframe` are some of those examples.
