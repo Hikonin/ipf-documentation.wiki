@@ -1,13 +1,11 @@
-This wiki is half-blog, half-information.
-
-I am always aspiring to learn new things, and I like to share what I learn. This wiki is exactly that. It contains documentation of everything I'm doing, so that anyone can learn the same stuff as I do.
-
 # Table of Contents
 * [Home](https://github.com/meldavy/ipf-documentation/wiki)
+* [Addon development prereqs](https://github.com/meldavy/ipf-documentation/wiki/Addon-Development-Prerequisites-and-Setup)
 * [Hello World](https://github.com/meldavy/ipf-documentation/wiki/A-Slightly-Complicated-%22Hello-World%22)
 * [Drawing UI XML vs LUA](https://github.com/meldavy/ipf-documentation/wiki/Drawing-UI-XML-vs-LUA)
 * [Item, Icon, and Slot](https://github.com/meldavy/ipf-documentation/wiki/Item,-Icon,-and-Slot)
 * [Async](https://github.com/meldavy/ipf-documentation/wiki/Async-Logic)
+* [UI Framework](https://github.com/meldavy/ipf-documentation/wiki/UI-Framework)
 * [Cookbook (random good-to-know)](https://github.com/meldavy/ipf-documentation/wiki/Cookbook)
 
 # References
@@ -17,4 +15,3 @@ I am always aspiring to learn new things, and I like to share what I learn. This
 # Learning
 * [Learning the TOS API](https://github.com/meldavy/ipf-documentation/wiki/Learning-the-TOS-API)
 * [Drawing a Gauge (HelloWorld pt.2)](https://github.com/meldavy/ipf-documentation/wiki/Learning-How-To-Draw-a-Gauge)
-
