@@ -9,7 +9,7 @@ Operation | Description
 -- | --
 `frame:GetChild('controlName')` | returns a control that is a direct child of the parent control
 `frame:GetChildRecursively('controlName')` | returns a control that is a recursive child of the parent control
-`ui.GetFrame('frameName') | returns a frame that matches a given name
+`ui.GetFrame('frameName')` | returns a frame that matches a given name
 
 ## Casting
 
@@ -20,5 +20,7 @@ local frame = ui.GetFrame('myFrame');
 local ctrl = frame:GetChildRecursively('myControl');
 AUTO_CAST(ctrl);
 ```
+
+Usually, it is good practice to `AUTO_CAST` every control after a `Get` call.
 
 # Controls
