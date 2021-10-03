@@ -43,6 +43,53 @@ Most controls expose a way to set a text label, using `ctrl:SetText(strarg)`. Ho
 * `{s16}` is font size. `{s8}` for instance is size 8.
 * `{#ffffff}` is font color. Can also be 4 byte hex to include alpha value.
 
+## EventScript
+When you want your control to respond to certain UI events (such as drag and drop, click, slide, etc), you need to set the EventScript.
+
+
+```
+sharePartyCheck:SetEventScript(ui.LBUTTONUP, "SCR_QUEST_SHARE_PARTY_MEMBER");
+```
+
+The first argument to `SetEventScript()` is the event type, which can be of the following:
+```javascript
+ui.DROP,
+ui.ENTERKEY,
+ui.LBUTTONDBLCLICK,
+ui.LBUTTONDOWN,
+ui.LBUTTONPRESSED,
+ui.LBUTTONUP,
+ui.LOST_FOCUS,
+ui.MOUSEMOVE,
+ui.MOUSEOFF,
+ui.MOUSEON,
+ui.MOUSEWHEEL,
+ui.POP,
+ui.RBUTTONDBLCLICK,
+ui.RBUTTONDOWN,
+ui.RBUTTONUP,
+ui.SCROLL
+```
+and the second argument is the function to call.
+
+Note that some not all controls support all of the above Event types, and I recommend you refer to first-party code examples to see what is supported and what is not supported per control.
+
+The function that is called has the following function signature:
+```lua
+function MY_FUNC(frame, ctrl, strarg, numarg)
+end
+```
+The function cannot have more than these 4 parameters.
+* `frame` is the parent frame
+* `ctrl` is the control that the event happened on
+
+By default `strarg` and `numarg` are empty. They can be set using the following methods:
+```
+ctrl:SetEventScriptArgNumber(ui.LBUTTONUP, questIES.ClassID); -- sets the 4th parameter (numarg)
+ctrl:SetEventScriptArgString(ui.LBUTTONUP, "Item");           -- sets the 3rd parameter (strarg)
+```
+Each event type (LBUTTONUP, LBUTTONDOWN, SLIDE, etc) has its own `EventScript` and `EventScriptArgs`.
+
 # Controls
 ## AddonTimer
 ### Example Usage
@@ -97,7 +144,25 @@ Function | Description
 All RichText must be initialized with `SetText()` or else behavior can be weird. If you don't know what text it will hold, always initialize with `ctrl:SetText("")` as an empty string placeholder.
 
 ## CheckBox
+### Example Usage
+```lua
+local sharePartyCheck = ctrlset:CreateOrGetControl('checkbox', ...);
+AUTO_CAST(sharePartyCheck);
+sharePartyCheck:SetEventScript(ui.LBUTTONUP, "SCR_QUEST_SHARE_PARTY_MEMBER");
+sharePartyCheck:SetEventScriptArgNumber(ui.LBUTTONUP, questIES.ClassID);
+sharePartyCheck:SetCheck(0)     
+```
 
+### Documentation
+Function | Description
+-- | --
+`SetText(strarg)` | Sets the text of the RichText control
+`SetFormat(strarg)` | Sets a string formatter for the RichText control.
+`AddParamInfo(strarg, vararg)` | Gives a named key for each format placeholder (`%s`, `%d`, etc). `vararg` is I think default value
+`SetTextByKey(strarg, vararg)` | Sets the value of a formatter placeholder with a key.
+
+### Notes
+All RichText must be initialized with `SetText()` or else behavior can be weird. If you don't know what text it will hold, always initialize with `ctrl:SetText("")` as an empty string placeholder.
 
 ## RadioButton
 ## Icon
