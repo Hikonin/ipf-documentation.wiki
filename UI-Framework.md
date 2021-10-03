@@ -393,7 +393,7 @@ A lot of issues that happen in the software industry is when a button is rapidly
 
 ## Picture
 ### Example Usage
-```
+```lua
 picture:SetImage("questinfo_return");
 picture:SetEventScript(ui.LBUTTONUP, "QUESTION_QUEST_WARP");
 picture:SetEventScriptArgNumber(ui.LBUTTONUP, questIES.ClassID);
@@ -406,6 +406,25 @@ picture:SetAngle(angle);  -- rotates the picture
 A Picture control is most likely set with an image. An image is defined under `/ui.ipf` container. See [baseskinset.xml](https://github.com/meldavy/tos-ipf/blob/main/extract/ui.ipf/baseskinset/baseskinset.xml#L7669) for examples. Image can be png or tga.
 
 I recommend checking out my [Banderilla addon](https://github.com/meldavy/tos-addons/tree/main/banderilla) to see how custom images are packaged into an addon.
+
+## SlideBar
+### Documentation
+```
+    [CSlideBar]:  table {
+        [SetLevel]: function()
+        [tolua_ubox]:  table {
+        } // [tolua_ubox]
+        [SetMinSlideLevel]: function()
+        [GetMaxLevel]: function()
+        [__name]: string = ui::CSlideBar
+        [SetMaxSlideLevel]: function()
+        [GetLevel]: function()
+    } // [CSlideBar]
+```
+### Note
+Slidebar is usually declared in XML with a `SlideScp` attribute, a function that is called when the slider value changes. But I don't see an equivalent event in lua. You might be able to use a combination of `mouse.IsLBtnPressed()` and `ui.MOUSEMOVE` (not sure if this will work tho)
+
+To get something like the `camcon` addon working, I think you will need to declare your slidebars through xml unfortunately.
 
 ## Other
 For usage of other controls not listed above, the best thing you can do is search for usage examples in the [ipf dump](https://github.com/meldavy/tos-ipf/tree/main/extract).
