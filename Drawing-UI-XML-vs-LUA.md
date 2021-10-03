@@ -4,7 +4,8 @@ The problem really is the available dev tools. We addon developers currently hav
 
 This page aims to document XML vs LUA differences.
 
-## Frame
+# Frame (xml vs lua)
+### XML
 ```xml
 <uiframe name="sequentialpickitem" x="0" y="0" width="380" height="135" create="open">
 	<frame layout_gravity="right bottom" margin="0 0 400 250"/>
@@ -17,6 +18,12 @@ This page aims to document XML vs LUA differences.
 	<layer layerlevel="120"/>
 	<controls>
 	</controls>
+</uiframe>
+```
+
+### LUA (and base XML)
+```xml
+<uiframe name="sequentialpickitem" x="0" y="0" width="0" height="0" create="open">
 </uiframe>
 ```
 
@@ -41,7 +48,8 @@ frame:SetUserConfig("PUSHUP_ANIM_NAME", "sequentialpickitem_pushup");
 frame:SetLayerLevel(120);
 ```
 
-### Adding controls to frame
+## Adding controls to frame
+### XML
 ```xml
 <uiframe ...>
     ...
@@ -52,6 +60,7 @@ frame:SetLayerLevel(120);
 </uiframe>
 ```
 
+### LUA
 ```lua
 local frame = ui.GetFrame('myframe');
 -- you can also use frame:CreateControl() with same arguments, but CreateOrGetControl ensures control is created only once with the given unique name
