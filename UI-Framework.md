@@ -36,5 +36,6 @@ Usually, it is good practice to `AUTO_CAST` every control after a `Get` call.
 ## Indicator
 ## TooltipFrame
 ## Button
+## Picture
 ## Other
 For usage of other controls not listed above, the best thing you can do is search for usage examples in the [ipf dump](https://github.com/meldavy/tos-ipf/tree/main/extract).
