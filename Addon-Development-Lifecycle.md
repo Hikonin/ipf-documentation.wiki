@@ -1,0 +1,1 @@
+This page is an extension of the [JTosAddonWiki](https://github-com.translate.goog/JTosAddon/JTosAddonWiki/wiki?_x_tr_sl=ja&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=nui,elem), with my own set of opinions regarding addon development.
