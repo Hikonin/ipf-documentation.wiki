@@ -5,7 +5,7 @@ Before we begin to map out the relationship, here are a few important table dump
 # ItemInfo
 Below are various types of `ItemInfo` objects. These objects are retrieved and used in different contexts. Most commonly, `INV_ITEM_INFO_C` is used when manipulating items that are picked up and added to the inventory, or when an item is used from the inventory, etc. `EQUIP_ITEM_INFO_C` is used when examining equips of a PC, etc. While they slightly differ, their usage is almost always the same.
 
-```
+```json
 [EQUIP_ITEM_INFO_C]:  table {
     [__name]: string = EQUIP_ITEM_INFO_C
     [.get]:  table {
@@ -252,7 +252,7 @@ if stoneIcon ~= nil then
 end
 ```
 As can be seen in the above example, `icon:GetInfo()` returns an IconInfo, which the table dump looks like this:
-```
+```json
     [ICON_INFO]:  table {
         [__name]: string = ui::ICON_INFO
         [tolua_ubox]:  table {
@@ -287,7 +287,7 @@ Usually, when you use an item or a skill, you don't care much about the slot its
 
 Let's say you drag an item to the slot and you want to modify the slot to reflect the item you dragged into it:
 
-```
+```lua
 -- let's assume you got hold of a reference to invItemInfo with any mechanism
 local invItemInfo = ...
 local slot = frame:GetChild('my_slot');
