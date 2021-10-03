@@ -1,8 +1,8 @@
-Usually, it is good practice to draw and modify UI frames and controls through XML. However, drawing UI purely with LUA is also totally viable, and I even may recommend it.
+Based on first party IMC code, it seems to be the norm to draw and modify UI frames and controls through XML. However, drawing UI purely with LUA is also totally viable, and I even may recommend it for third party addons.
 
-The problem really is dev tools. We currently have no good way to test xml changes without having to recompile an ipf, restart game, reload the addon, and repeat. On the other hand, `Developer Console` addon allows us to reload LUA files, meaning that we can easily try making changes to the UI elements and test the changes in a very short amount of time. While developing an addon with its own frame [FarmTracker](https://github.com/meldavy/tos-addons/tree/main/farmtracker), I ran into a really tough debugging experience just to get width and height correct. And at the end when I just needed to add an extra button and increase the height of the frame a bit, I gave up and just decided to make the change through [code](https://github.com/meldavy/tos-addons/blob/main/farmtracker/src/farmtracker.lua#L75-L76).
+The problem really is dev tools. We currently have no good way to test xml changes without having to repackage an ipf, restart game, reload the addon, and repeat. On the other hand, `Developer Console` addon allows us to reload LUA files, meaning that we can easily try making changes to the UI elements and test the changes in a very short amount of time. While developing an addon with its own frame [FarmTracker](https://github.com/meldavy/tos-addons/tree/main/farmtracker), I ran into a really tough debugging experience just to get width and height correct. And at the end when I just needed to add an extra button and increase the height of the frame a bit, I gave up and just decided to make the change through [code](https://github.com/meldavy/tos-addons/blob/main/farmtracker/src/farmtracker.lua#L75-L76).
 
-While I have my own set of limited knowledge, I at least want to document some of the more common things that can be done through code, giving us a viable option to ditch XML.
+This page aims to document XML vs LUA differences.
 
 ## Frame
 ```xml
@@ -41,55 +41,6 @@ frame:SetUserConfig("PUSHUP_ANIM_NAME", "sequentialpickitem_pushup");
 frame:SetLayerLevel(120);
 ```
 
-```
-    [CFrame]:  table {
-        [__name]: string = ui::CFrame
-        [SetOpenScript]: function()
-        [tolua_ubox]:  table {
-        } // [tolua_ubox]
-        [GetDuration]: function()
-        [ScreenPosToFramePosVector]: function()
-        [SetImage]: function()
-        [OpenFrame]: function()
-        [IsKeyboardSelectable]: function()
-        [SetKeyboardSelectable]: function()
-        [SetYesButtonSound]: function()
-        [EnableHide]: function()
-        [EnableHideProcess]: function()
-        [SetBlend]: function()
-        [EnableResize]: function()
-        [GetLayerLevel]: function()
-        [SetUserConfig]: function()
-        [StartResize]: function()
-        [EnableInstanceMode]: function()
-        [GetFadeOutManager]: function()
-        [EnableMove]: function()
-        [CheckOpenCondScp]: function()
-        [FramePosToScreenPos]: function()
-        [AddChild]: function()
-        [GetFadeInManager]: function()
-        [SetTitleName]: function()
-        [ScreenPosToFramePos]: function()
-        [SetLayerLevel]: function()
-        [MoveFrame]: function()
-        [MoveIntoClientRegion]: function()
-        [ForceUpdateForTime]: function()
-        [IsEnableResize]: function()
-        [ShowTitleBar]: function()
-        [CheckSize]: function()
-        [SetCloseScript]: function()
-        [EnableCloseButton]: function()
-        [SetDuration]: function()
-        [EnableHittestFrame]: function()
-        [SetTitleBarSkin]: function()
-        [ShowFrame]: function()
-        [SetOpenDuration]: function()
-        [SetFloatPosFrame]: function()
-        [GetUserConfig]: function()
-        [SetMaxHeight]: function()
-    } // [CFrame]
-```
-
 ### Adding controls to frame
 ```xml
 <uiframe ...>
@@ -110,3 +61,23 @@ local btnReset = frame:CreateOrGetControl("button", "reset", 60, 30, ui.RIGHT, u
 ```
 
 As good standard and convention, I recommend you always use the fully overloaded `CreateOrGetControl()` variant as it helps you properly constrain the size of the UI elements as necessary.
+
+## Properties
+Attribute | Description
+-- | --
+`name` | Unique identifier of the frame. Set to lowercase name of the addon.
+`x` | Horizontal position of the frame
+`y` | Vertical position of the frame
+`width` | Width of the frame
+`height` | Height of the frame
+`layout_gravity` | Combination of Horizontal alignment + Vertical alignment. However, a frame's gravity is recommended to be `ui.LEFT` and `ui.TOP`
+`moveable` | Can drag to move the frame
+`hittestframe` | `HitTest` is similar to "Enabled/Disabled" in various other UI frameworks. ie: if you have done iOS/Android UI or WPF/Winform development, a disabled control cannot be interacted with, clicked, modified, resized, etc. HitTest is a very similar concept. Click, drag, mouse over (hover), etc are all disabled, even drag to move becomes disabled. 
+`layerlevel` | Z position of the frame. Higher value means it will be displayed over other frames with lower value.
+`drawframe` | Frame is not shown if `false`
+`frameskin` | Skin used for the frame. There will probably be an associated .tga file
+`visible` | Frame is displayed. Use `frame:ShowWindow(0 or 1)` to programmatically set visibility
+`alwaysVisible` | When set to `true`, addon stays visible during cutscenes. Should usually be set to `false`.
+`hideable` | When set to `false`, frame cannot be hidden by `frame:ShowWindow(0)`
+`closebutton` | When set to `true` a close button is displayed on title bar. But this should not be used, explained right below:
+titlebar related stuff | Titlebar is a control?ish thing usually only used by NPC dialog. Most, if not all, frames, including frames that seem to have title, like Inventory, also does not use a frame's titlebar attributes. Should always be set to false. `drawtitlebar` and `drawtitlebarframe` are some of those examples.
