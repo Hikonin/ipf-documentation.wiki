@@ -32,6 +32,10 @@ This page is an extension of the [JTosAddonWiki](https://github-com.translate.go
 7. Launch game, type in `/dev` in chat to open developer console, and type in `dofile("../data/addon_d/<addonname>/<addonname>.lua");`
    1. obviously replace `<addonname>` with actual lowercase addonname from step 3
 
+![image](https://user-images.githubusercontent.com/12102540/135765943-522e7508-bbdd-4ccc-8511-cedd94c2854e.png)
+
+![image](https://user-images.githubusercontent.com/12102540/135766075-565b89c8-0952-4baf-bb94-147a7f4bce4a.png)
+
 ### So what have we done here?
 Firstly, for our addon to load, the game needs to load the xml file first. The game uses the xml file's name and `name` attribute of `<uiframe/>` to initialize addons that match the same name. Note that addons use `UPPERCASENAME_ON_INIT()` convention when declaring the initializer, which is how the game locates addons.
 
