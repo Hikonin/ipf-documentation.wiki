@@ -187,8 +187,73 @@ Function | Description
 Usually, a `CheckBox` is used together with a `ui.LBUTTONDOWN` event script, where the event script will check the current value through `ctrl:IsChecked()` and toggle the checkbox.
 
 ## RadioButton
+```
+    [CRadioButton]:  table {
+        [__name]: string = ui::CRadioButton
+        [tolua_ubox]:  table {
+        } // [tolua_ubox]
+        [SetCheck]: function()
+        [SetGroupID]: function()
+        [InitGroupID]: function()
+        [IsChecked]: function()
+        [Select]: function()
+        [EnableGroup]: function()
+        [AddToGroup]: function()
+        [GetGroupID]: function()
+        [GetSelectedButton]: function()
+    } // [CRadioButton]
+```
+
+### Notes
+RadioButton is used by group. Meaning that if one radiobutton of a group gets checked, all others become unchecked.
+
+It is convention to index the radio buttons by `"<controlname>_<index>"`, ie: `"myradiobutton_0"`, `"myradiobutton_1"`, where all radio buttons of a group share the same name but different index. If that naming convention is followed, you can call the following function to get the index subtext:
+```lua
+GET_RADIOBTN_NUMBER(ctrl); 
+```
+
 ## Icon
 ## Slot
+
+Slots are kindof special type of control because rather than directly manipulating the slot using `CSlot` functions, it is usually manipulated through the [Slot lib](https://github.com/meldavy/tos-ipf/blob/afc58b4b6f1f57cd17c76e5a9555caf9bc2a7447/extract/ui.ipf/uiscp/lib_slot.lua) or through `imcSlot` class. 
+
+Usually, slots are set with items:
+```lua
+imcSlot:SetItemInfo(slot, iteminfo, count); -- https://github.com/meldavy/ipf-documentation/wiki/Item,-Icon,-and-Slot
+```
+
+It can also be set with an item classID:
+```lua
+SET_SLOT_ITEM_CLS(slot, itemClassID)
+```
+
+A caption can be added through `ctrl:SetText()` but often times the `SET_SLOT_COUNT_TEXT` function from the slot library is used:
+```
+SET_SLOT_COUNT_TEXT(slot, count)
+```
+
+But usually, the goal is to set an image on the slot. (Setting the slot to reflect an item, or a skill icon) At the low level, `imcSlot:SetImage()` is used.
+```
+SET_SLOT_IMG(slot, image)
+
+-- snippet of slot lib
+function SET_SLOT_IMG(slot, img)
+    imcSlot:SetImage(slot, img);
+end
+```
+
+```
+-- setting image of an item
+itemIES = GetIES(invenItemInfo:GetObject());
+SET_SLOT_IMG(slot, GET_ITEM_ICON_IMAGE(itemIES));
+```
+
+```
+-- setting image of a buff
+local imageName = GET_BUFF_ICON_NAME(class);
+SET_SLOT_IMG(slot, imageName);
+```
+
 ## SlotSet
 ## ListBox
 ## DropList
