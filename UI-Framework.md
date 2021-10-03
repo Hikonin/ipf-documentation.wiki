@@ -24,3 +24,17 @@ AUTO_CAST(ctrl);
 Usually, it is good practice to `AUTO_CAST` every control after a `Get` call.
 
 # Controls
+## AddonTimer
+## RichText
+## CheckBox
+## RadioButton
+## Icon
+## Slot
+## SlotSet
+## ListBox
+## DropList
+## Indicator
+## TooltipFrame
+## Button
+## Other
+For usage of other controls not listed above, the best thing you can do is search for usage examples in the [ipf dump](https://github.com/meldavy/tos-ipf/tree/main/extract).
