@@ -215,14 +215,14 @@ local iteminfo = session.GetInvItemByType(classID);
 
 ## Type vs GUID/IESID
 `Type` is synonymous to `ClassID`. Numeric ID. This means that the following are all equal and returns a numeric ID:
-```
+```lua
 invItem.type
 invItem.props.type
 GetIES(invItem:GetObject()).ClassID
 ```
 
 Similarly, `ClassName` is a non-numeric alphabetized ID.
-```
+```lua
 GetIES(invItem:GetObject()).ClassName
 ```
 This is useful for comparisons when checking if an item matches a certain type, but I personally prefer just using ClassID. Reason is because you cannot get `ClassName` from ItemInfo, but you can get `ClassID` from ItemInfo. So just using ClassID will help keep your code stay consistent.
@@ -230,14 +230,14 @@ This is useful for comparisons when checking if an item matches a certain type, 
 GUID and IESID mean the same thing, and they are both IDs that refer to a specific unique "instance" of an item. For instance, let's say that you have two swords, both same type. But these two swords have different properties - different random option, different potential, different reinforcement, etc. These two swords have the same `ClassName` and `ClassID` but they have different GUID.
 
 You can get GUID of an ItemInfo through:
-```
+```lua
 invItem:GetIESID()
 ```
 
 Usually, when you are using GUID, you usually store it for later. (ie: When you drag an equip to a hotkey/slot, you save the GUID in an offline file, so that later when you load it, the slot is pointing to a specific instance of that item through the unique GUID)
 
 You can convert a GUID back into an invItem through:
-```
+```lua
 session.GetInvItemByGuid(guid)
 ```
 
@@ -251,7 +251,7 @@ local itemCls = GetClassByType("Item", classID)
 This is also useful when you just want more information about an item, such as if it is an equipment or consumable.
 
 It can also be used when you want to get the image of an item to set on a slot, even if you don't possess the item:
-```
+```lua
 local img = itemCls.Icon;
 SET_SLOT_IMG(slot, img);
 ```
