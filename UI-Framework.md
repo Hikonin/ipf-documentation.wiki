@@ -25,6 +25,32 @@ Usually, it is good practice to `AUTO_CAST` every control after a `Get` call.
 
 # Controls
 ## AddonTimer
+### Example Usage
+```lua
+...
+    local addontimer = frame:CreateOrGetControl("timer", "addontimer", 10, 10);
+    timer:Stop();
+    timer:SetUpdateScript("AUTOAWAKENING_ON_AUTO_ATTEMPT_TIMER_TICK");
+    timer:Start(1);
+end
+
+function MY_FUNCTION(frame)
+    print("HI");
+end 
+```
+
+### Documentation
+Function | Description
+-- | --
+`Stop()` | Stops the timer.
+`Start(numarg)` | Starts the timer. `numarg` is values in seconds, and can be as low as `0.01`. When `Start()` is called, the `UpdateScript` is immediately invoked, and then is invoked on every next interval determined by `numarg` until the timer is stopped or the frame is closed.
+`SetUpdateScript(strarg)` | Sets the function that is invoked on timer tick. arg must be string name of the function. Function must have single `frame` parameter.
+
+### Notes
+`SetUpdateScript(strarg)` must be called before `Start()`. Usually, you want to set the update script when you create the Timer control.
+
+The timer stops ticket if the frame it belongs in does not exist. Thus, its parent frame must alive for the Timer to continue ticking. However, even if parent frame is closed, `timer:Start()` will invoke the UpdateScript **once**, but will not tick afterwards.
+
 ## RichText
 ## CheckBox
 ## RadioButton
