@@ -9,7 +9,7 @@ Operation | Description
 -- | --
 `frame:GetChild('controlName')` | returns a control that is a direct child of the parent control
 `frame:GetChildRecursively('controlName')` | returns a control that is a recursive child of the parent control
-`ui.GetFrame('frameName')` | returns a frame that matches a given name
+`ui.GetFrame('frameName')` | returns a frame that matches a given name. Most Addon events provide `frame` as the first argument. But when implementing hook methods, asyncronous functions, or other control scripts, you usually don't have a reference to the parent frame. Thus in those case, you can use `ui.GetFrame()` to get a reference to your addon's frame.
 
 ## Casting
 
