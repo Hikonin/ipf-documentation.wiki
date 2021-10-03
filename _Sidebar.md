@@ -3,6 +3,7 @@
 * [Hello World](https://github.com/meldavy/ipf-documentation/wiki/A-Slightly-Complicated-%22Hello-World%22)
 * [Drawing UI XML vs LUA](https://github.com/meldavy/ipf-documentation/wiki/Drawing-UI-XML-vs-LUA)
 * [Item, Icon, and Slot](https://github.com/meldavy/ipf-documentation/wiki/Item,-Icon,-and-Slot)
+* [Async](https://github.com/meldavy/ipf-documentation/wiki/Async-Logic)
 * [Cookbook (non-ui related)](https://github.com/meldavy/ipf-documentation/wiki/Cookbook)
 
 # References
