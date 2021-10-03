@@ -4,7 +4,7 @@
 * [Drawing UI XML vs LUA](https://github.com/meldavy/ipf-documentation/wiki/Drawing-UI-XML-vs-LUA)
 * [Item, Icon, and Slot](https://github.com/meldavy/ipf-documentation/wiki/Item,-Icon,-and-Slot)
 * [Async](https://github.com/meldavy/ipf-documentation/wiki/Async-Logic)
-* [Cookbook (non-ui related)](https://github.com/meldavy/ipf-documentation/wiki/Cookbook)
+* [Cookbook (random good-to-know)](https://github.com/meldavy/ipf-documentation/wiki/Cookbook)
 
 # References
 * [Globals lua dump](https://github.com/meldavy/ipf-documentation/wiki/Tree-of-Savior-lua-Global-dump)
