@@ -13,12 +13,12 @@ Operation | Description
 
 ## Casting
 
-When accessing or setting properties of a control (such as a control's text or width) after retrieving it through `GetChild()` or `GetChildRecursively()`, it needs to be casted to the right type. It has to do with polymorphism; `GetChild()` and `GetChildRecursively()` returns `CObject` type (check [global dump](https://raw.githubusercontent.com/meldavy/ipf-documentation/main/global_dump.txt)) but to access functions specific to each control, we need to cast to the right control (such as CSlot). The easiest way to cast is to call `AUTO_CAST()`:
+When accessing or setting properties of a control (such as a control's text or width) after retrieving it through `GetChild()` or `GetChildRecursively()`, it needs to be casted to the right type. It has to do with polymorphism; `GetChild()` and `GetChildRecursively()` returns `CObject` type (check [global dump](https://raw.githubusercontent.com/meldavy/ipf-documentation/main/global_dump.txt)) but to access functions specific to each control, ie the `IsChecked()` function of `CCheckBox` type, we need to cast `CObject` to the right type. The easiest way to cast is to call `AUTO_CAST()`:
 
 ```lua
 local frame = ui.GetFrame('myFrame');
 local ctrl = frame:GetChildRecursively('myControl');
-AUTO_CAST(ctrl);
+AUTO_CAST(ctrl); -- this does an in-place cast, no need to create a new variable
 ```
 
 Usually, it is good practice to `AUTO_CAST` every control after a `Get` call.
