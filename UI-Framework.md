@@ -255,11 +255,143 @@ SET_SLOT_IMG(slot, imageName);
 ```
 
 ## SlotSet
+### Example Usage
+```lua
+local slotset = trackerFrame:GetChild("slotset");
+AUTO_CAST(slotset);
+slotset:SetColRow(5, 4); -- (5x4 grid)
+local col = slotset:GetCol();
+local row = slotset:GetRow();
+local slot = slotset:GetSlotByIndex(index);
+```
+
+### Documentation
+```
+    [CSlotSet]:  table {
+        [__name]: string = ui::CSlotSet
+        [tolua_ubox]:  table {
+        } // [tolua_ubox]
+        [GetSlotWidth]: function()
+        [ClearSlotAndPullNextSlots]: function()
+        [GetSelectedSlot]: function()
+        [GetSlotByIndex]: function()
+        [AddSlot]: function()
+        [ClearSelectedSlot]: function()
+        [SetColRow]: function()
+        [GetSpcY]: function()
+        [SetSlotCount]: function()
+        [GetSelectedSlotCount]: function()
+        [SwapSlot]: function()
+        [SetMaxSelectionCount]: function()
+        [ExpandRow]: function()
+        [SetSlotSize]: function()
+        [GetCol]: function()
+        [GetSlotCount]: function()
+        [EnableSelection]: function()
+        [MakeSelectionList]: function()
+        [SetStartIndex]: function()
+        [EnableDrop]: function()
+        [AutoAdjustRow]: function()
+        [AutoCheckDecreaseRow]: function()
+        [CreateSlots]: function()
+        [SetSpc]: function()
+        [GetSlotHeight]: function()
+        [GetSpcX]: function()
+        [CheckSize]: function()
+        [EnableDrag]: function()
+        [EnableShowEmpty]: function()
+        [EnablePop]: function()
+        [GetRow]: function()
+        [GetSlotByRowCol]: function()
+        [GetSelectedIndex]: function()
+        [GetIconByIndex]: function()
+        [GetIcon]: function()
+        [ClearIconAll]: function()
+        [GetSlot]: function()
+    } // [CSlotSet]
+```
+
 ## ListBox
 ## DropList
-## Indicator
-## TooltipFrame
+### Example Usage
+```lua
+    local droplist = bgbox:CreateOrGetControl("droplist", "droplist", 190, 30, ui.LEFT, ui.TOP, 110, 74, 0, 0);
+    AUTO_CAST(droplist);
+    droplist:SetSkinName('droplist_normal'); -- Important
+    droplist:ClearItems();
+    droplist:GetSelItemIndex();
+    droplist:AddItem(index, strarg);
+    droplist:AddItem(index2, strarg);
+    droplist:AddItem(index3, strarg);
+```
+
+### Documentation
+```
+    [CDropList]:  table {
+        [__name]: string = ui::CDropList
+        [GetSelItemIndex]: function()
+        [tolua_ubox]:  table {
+        } // [tolua_ubox]
+        [AddItem]: function()
+        [RemoveItem]: function()
+        [SetVisibleLine]: function()
+        [GetSelItemKey]: function()
+        [SetItemTextByKey]: function()
+        [SetFrameScrollBarSkinName]: function()
+        [SetFrameScrollBarOffset]: function()
+        [GetSelItemCaption]: function()
+        [SetDropListDefaultOffset]: function()
+        [SetSelectedScp]: function()
+        [GetSelItemValue]: function()
+        [SelectItem]: function()
+        [SetFrameOffset]: function()
+        [GetItemCount]: function()
+        [SelectItemByKey]: function()
+        [ClearItems]: function()
+    } // [CDropList]
+```
+
+### Note
+Setting `SkinName` is quite important, or else droplist is not functional. 
+
+Usually, you add items through a loop. Index starts at `0`.
+
 ## Button
+### Example Usage
+```lua
+local okBtn = box:CreateControl('button', 'ok_btn', 140, 195, 100, 30);
+AUTO_CAST(okBtn);
+okBtn:SetText(ScpArgMsg('Auto_{@st41b}Hwagin{/}'));
+okBtn:SetTooltipType('texthelp');
+okBtn:SetTooltipArg(ScpArgMsg('Auto_{@st59}SilBeoLeul_SoMoHayeo_HaeDang_JiyeogeuLo_iDongHapNiDa.{/}'));
+okBtn:SetEventScriptArgNumber(ui.LBUTTONDOWN, camp_warp_class.ClassID);
+okBtn:SetEventScript(ui.LBUTTONUP, 'WARP_TO_AREA');
+okBtn:SetOverSound('button_over');
+okBtn:SetClickSound('button_click_stats_ok');
+```
+
+### Documentation
+```
+    [CButton]:  table {
+        [__name]: string = ui::CButton
+        [tolua_ubox]:  table {
+        } // [tolua_ubox]
+        [SetText]: function()
+        [SetImage]: function()
+        [SetForceClicked]: function()
+        [GetImageName]: function()
+        [EnableResizeByText]: function()
+        [EnableImageStretch]: function()
+        [SetIsUpCheckBtn]: function()
+    } // [CButton]
+```
+
+### Note
+A button is usually incredibly simple. Most buttons operate by setting `SetEventScript(ui.LBUTTONUP, func)` and processing an on-click event.
+
+A lot of issues that happen in the software industry is when a button is rapidly clicked twice in succession. In the good ol' days, iOS and Android apps crashed if successive button clicks were not handled properly. Similar thing happens in TOS too. If you have a script that runs on button click but you don't want it to happen too quickly in rapid succession, the best tip is to set `hittest` to `0`, then do `ReserveScript()` to set `hittest` of the button back to `1` after a short delay to prevent the button from being clicked twice really fast.
+
+## TooltipFrame
 ## Picture
 ## Other
 For usage of other controls not listed above, the best thing you can do is search for usage examples in the [ipf dump](https://github.com/meldavy/tos-ipf/tree/main/extract).
