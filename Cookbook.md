@@ -1,6 +1,3 @@
-### Table of Contents
-* [Playing visual and audio effects](#playing-visual-and-audio-effects)
-* [Running asynchronous time based logic](#running-asynchronous-time-based-logic)
 # Playing visual and audio effects
 Often times you might want to create an addon that alerts the user about something using a visual or audio effect.
 The two APIs that seem to work for this is:
