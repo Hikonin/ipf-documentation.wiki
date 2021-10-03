@@ -3,14 +3,14 @@ I personally like my Hello Worlds to have a larger scope than what is expected o
 ## Boilerplate
 Let's first start with the boilerplate.
 We first create an XML File, named `helloworld.xml`:
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <uiframe name="helloworld" x="0" y="0" width="0" height="0">
 </uiframe>
 ```
 
 and a lua file named `helloworld.lua`:
-```
+```lua
 local author = 'yourname'
 local addonName = 'helloworld'
 _G['ADDONS'] = _G['ADDONS'] or {}
@@ -33,7 +33,7 @@ In TOS, LUA files are only loaded once, and `ON_INIT` is also only every called 
 Thus, there is no garbage collection or automatic variable reinitializations that happen - if we create large variables scoped to our addon rather than to individual functions, we need to make sure that they are cleaned up properly if we do need them to be clean.
 
 ## System.out.println
-```
+```lua
 function HELLOWORLD_ON_INIT(addon, frame)
     helloworld.addon = addon;
     helloworld.frame = frame;
@@ -52,7 +52,7 @@ There are various other ways to log. `CHAT_SYSTEM(string)` is a global function 
 You can also log to the center of the game screen as an alert message, using `ui.SysMsg(string)`. But since `CHAT_SYSTEM()` and `ui.SysMsg()` both connect to in-game UI and elements, it's not the safest form of debug logging when you are packaging your addon for production. Thus, feel free to use these alternative alert methods for local testing, but avoid using them in production code.
 
 ### Variations
-```
+```lua
 function HELLOWORLD_ON_INIT(addon, frame)
     helloworld.addon = addon;
     helloworld.frame = frame;
@@ -64,7 +64,7 @@ end
 
 ## Hello File
 ToS's Lua is packaged with the IO library, as can be seen in [first party code](https://github.com/meldavy/tos-ipf/blob/main/extract/addon.ipf/dialog/dialog.lua#L35-L37). We can use the same library, which is standard Lua [file IO](https://www.tutorialspoint.com/lua/lua_file_io.htm). 
-```
+```lua
 function HELLOWORLD_ON_INIT(addon, frame)
     helloworld.addon = addon;
     helloworld.frame = frame;
@@ -85,7 +85,7 @@ Let's go through the available (known) [messages](https://github.com/meldavy/ipf
 For instance, `ANCIENT_MON_REGISTER` is a message where "AncientMon" means assisters, and "Register" probably means when we register an assister to our deck. Or let's try a different one. How about `BUFF_ADD`? Sounds like its a message that gets fired when we gain a buff, right?
 Don't worry, I'm also just like you while writing this - I actually don't know if that's how those messages work, I'm just making assumptions based on the name. But that's the whole point of addon development. Resource and documentation is so low that it's often times just trial and error.
 At least `BUFF_ADD` sounds like a simple message we can test, so let's do that.
-```
+```lua
 function HELLOWORLD_ON_INIT(addon, frame)
     helloworld.addon = addon;
     helloworld.frame = frame;
