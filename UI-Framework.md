@@ -23,6 +23,26 @@ AUTO_CAST(ctrl); -- this does an in-place cast, no need to create a new variable
 
 Usually, it is good practice to `AUTO_CAST` every control after a `Get` call.
 
+## UserValue
+Controls by default only holds basic metadata of how the control should be displayed on the screen. However, there are times when we want to give additional contextual data to each control. For instance, let's say I want to create a daily content checklist, where I can keep track of my daily dungeon progress. Let's say I have a checkbox for each dungeon type, such as challenge mode, Auto-matching raid, etc. And my goal is to associate each checkbox with a content ID.
+
+The way to do this is using UserValue. 
+```lua
+ctrl:SetUserValue("contentID", id)
+...
+local id = ctrl:GetUserValue("contentID");
+```
+You can store any number of key-value pairs using this method.
+
+## String formatting
+Most controls expose a way to set a text label, using `ctrl:SetText(strarg)`. However, in most cases, the string formatting processor allows you to set color and size.
+```lua
+"{@st42b}{s16}{#f0dcaa}HelloWorld"
+```
+* Exact structure of `{@font}` is unknown.
+* `{s16}` is font size. `{s8}` for instance is size 8.
+* `{#ffffff}` is font color. Can also be 4 byte hex to include alpha value.
+
 # Controls
 ## AddonTimer
 ### Example Usage
@@ -52,7 +72,33 @@ Function | Description
 The timer stops ticket if the frame it belongs in does not exist. Thus, its parent frame must alive for the Timer to continue ticking. However, even if parent frame is closed, `timer:Start()` will invoke the UpdateScript **once**, but will not tick afterwards.
 
 ## RichText
+### Example Usage
+```lua
+...
+    local casterInfo = countselectgroup:CreateOrGetControl("richtext", "casterInfo", 40, 40, ui.LEFT, ui.TOP, 0, 7, 0, 0);
+    casterInfo:SetText("");
+    casterInfo:SetFormat("%s %s");
+    casterInfo:AddParamInfo("caster", "");
+    casterInfo:AddParamInfo("count", "");
+    casterInfo:SetTextByKey("caster", casterName)
+    casterInfo:SetTextByKey("count", count)
+end
+```
+
+### Documentation
+Function | Description
+-- | --
+`SetText(strarg)` | Sets the text of the RichText control
+`SetFormat(strarg)` | Sets a string formatter for the RichText control.
+`AddParamInfo(strarg, vararg)` | Gives a named key for each format placeholder (`%s`, `%d`, etc). `vararg` is I think default value
+`SetTextByKey(strarg, vararg)` | Sets the value of a formatter placeholder with a key.
+
+### Notes
+All RichText must be initialized with `SetText()` or else behavior can be weird. If you don't know what text it will hold, always initialize with `ctrl:SetText("")` as an empty string placeholder.
+
 ## CheckBox
+
+
 ## RadioButton
 ## Icon
 ## Slot
