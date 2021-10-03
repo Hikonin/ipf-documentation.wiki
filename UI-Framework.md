@@ -148,21 +148,21 @@ All RichText must be initialized with `SetText()` or else behavior can be weird.
 ```lua
 local sharePartyCheck = ctrlset:CreateOrGetControl('checkbox', ...);
 AUTO_CAST(sharePartyCheck);
-sharePartyCheck:SetEventScript(ui.LBUTTONUP, "SCR_QUEST_SHARE_PARTY_MEMBER");
-sharePartyCheck:SetEventScriptArgNumber(ui.LBUTTONUP, questIES.ClassID);
-sharePartyCheck:SetCheck(0)     
+sharePartyCheck:SetCheck(0);
+sharePartyCheck:SetCheck(1);
+sharePartyCheck:ToggleCheck();
+local isChecked = sharePartyCheck:IsChecked();  
 ```
 
 ### Documentation
 Function | Description
 -- | --
-`SetText(strarg)` | Sets the text of the RichText control
-`SetFormat(strarg)` | Sets a string formatter for the RichText control.
-`AddParamInfo(strarg, vararg)` | Gives a named key for each format placeholder (`%s`, `%d`, etc). `vararg` is I think default value
-`SetTextByKey(strarg, vararg)` | Sets the value of a formatter placeholder with a key.
+`SetCheck(numarg)` | Sets the boolean `checked` value, either `0` or `1`
+`ToggleCheck()` | Toggles the Check value
+`IsChecked()` | returns `1` or `0` based on current check value
 
 ### Notes
-All RichText must be initialized with `SetText()` or else behavior can be weird. If you don't know what text it will hold, always initialize with `ctrl:SetText("")` as an empty string placeholder.
+Usually, a `CheckBox` is used together with a `ui.LBUTTONDOWN` event script, where the event script will check the current value through `ctrl:IsChecked()` and toggle the checkbox.
 
 ## RadioButton
 ## Icon
