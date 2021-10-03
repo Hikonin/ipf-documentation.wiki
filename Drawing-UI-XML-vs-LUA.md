@@ -63,6 +63,12 @@ local btnReset = frame:CreateOrGetControl("button", "reset", 60, 30, ui.RIGHT, u
 As good standard and convention, I recommend you always use the fully overloaded `CreateOrGetControl()` variant as it helps you properly constrain the size of the UI elements as necessary.
 
 ## Properties
+Below is the documentation of all common attributes that are used. 
+
+Any attributes that are not documented below are either:
+* Usage unknown
+* Probably not important
+
 Attribute | Description
 -- | --
 `name` | Unique identifier of the frame. Set to lowercase name of the addon.
