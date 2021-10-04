@@ -7,6 +7,13 @@ This page is an extension of the [JTosAddonWiki](https://github-com.translate.go
 4. Install patched IPFSuite from [Tos Dev Community discord](https://discord.gg/hgxRFwy).
 5. Create `addon_d` directory under `/Nexon/TreeOfSavior/data`
 
+# Addon Template
+Check out the following package and follow the instructions in the `README` for a quick addon development setup.
+
+https://github.com/meldavy/tos-addons/tree/main/template
+
+For those who want to be bit more hands on with the initial process, follow the following procedure instead of using the the template:
+
 # Start developing and testing the addon
 1. Follow the [HelloWorld](https://github.com/meldavy/ipf-documentation/wiki/A-Slightly-Complicated-%22Hello-World%22) wiki to create a xml and lua file.
 2. As good convention, replace the xml content with my [recommended starting xml template](https://github.com/meldavy/ipf-documentation/wiki/Drawing-UI-XML-vs-LUA#create-a-base-frame).
