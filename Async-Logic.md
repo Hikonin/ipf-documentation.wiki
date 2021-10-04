@@ -69,7 +69,7 @@ end
 * Each `ReserveScript` creates a new background thread (or at least that's what it feels like). Thus, an uncontrolled usage of `ReserveScript` can spawn unwanted amount of threads, and crash the game. 
 * Let's say you want to call `ReserveScript` when a user clicks on a button, or presses a certain key. You might want to use a higher scope `boolean` "isWaiting" variable accompanied with a conditional statement so that you don't invoke reserve a million scripts if the user decides to mash on the button.
 
-# `RunUpdateScript(funcName, delay)` 
+# `frame:RunUpdateScript(funcName, delay)` 
 Similar to a timer, but without the timer control. 
 ## Code Example
 ```lua
