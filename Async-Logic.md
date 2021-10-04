@@ -12,7 +12,7 @@
   * [Code Example](#code-example-1)
     + [Advantages](#advantages-2)
     + [Disadvantages](#disadvantages-2)
-- [`frame:RunUpdateScript(funcName, delay)`](#-frame-runupdatescript-funcname--delay--)
+- [`frame:RunUpdateScript(funcName, delay)`](#framerunupdatescriptfuncname-delay)
   * [Code Example](#code-example-2)
     + [Advantages](#advantages-3)
     + [Disadvantages](#disadvantages-3)
