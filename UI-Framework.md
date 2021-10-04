@@ -337,13 +337,13 @@ slotset:CreateSlots();
 ```
 
 Unlike adding new rows, removing rows is slightly different:
-```
+```lua
 slotset:SetSlotCount(slotset:GetSlotCount() - slotset:GetCol()); -- subtracts the slot count of 1 row
 slotset:SetColRow(slotset:GetCol(), slotset:GetRow() - 1);
 ```
 
 Usually, when you want to remove rows, the best thing you can do is just clear the slotset and redraw it complete.
-```
+```lua
 slotset:RemoveAllChild();
 slotset:SetColRow(x, y);
 slotset:CreateSlots();
