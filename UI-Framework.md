@@ -312,6 +312,45 @@ local slot = slotset:GetSlotByIndex(index);
     } // [CSlotSet]
 ```
 
+### Adjustable slot sets
+When creating my farm tracker addon, I was trying to get auto adjusting rows working (increase row on demand, reduce rows on demand)
+
+To understand how slotsets work, we need to understand that `slotCount ~= row * col`. What I mean is that even if we have a row of 1 and col of 5, (a 5*1 grid), there can actually be 20 slots. Or 100. Or less.
+
+**ROW AND COLUMN IS ONLY THE DIMENSION OF THE SLOTSET**. They are "arbitrary" values that help other functions do their job, but does not actually determine the number of slots. Thus, if we want to increase or decrease rows, we need to manipulate the slotset slightly unintuitively.
+
+Given a slotset with `n` rows and `y` columns, you have a slotset with 0 slots, just a bunch of rows and columns. You need to "fill" those rows and columns with slots:
+
+```lua
+slotset:CreateSlots();
+```
+
+Thus, every time you want to expand a row, you must call `CreateSlots()`:
+```lua
+-- recommended
+slotset:ExpandRow();
+-- verbose, but does same thing
+slotset:SetColRow(slotset:GetCol(), slotset:GetRow() + 1);
+
+-- draw the slots
+slotset:CreateSlots();
+```
+
+Unlike adding new rows, removing rows is slightly different:
+```
+slotset:SetSlotCount(slotset:GetSlotCount() - slotset:GetCol()); -- subtracts the slot count of 1 row
+slotset:SetColRow(slotset:GetCol(), slotset:GetRow() - 1);
+```
+
+Usually, when you want to remove rows, the best thing you can do is just clear the slotset and redraw it complete.
+```
+slotset:RemoveAllChild();
+slotset:SetColRow(x, y);
+slotset:CreateSlots();
+
+... refill your slots with your own logic
+```
+
 ## ListBox
 ## DropList
 ### Example Usage
