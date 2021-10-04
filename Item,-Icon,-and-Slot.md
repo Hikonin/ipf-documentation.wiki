@@ -184,7 +184,7 @@ if stoneIcon ~= nil then
 end
 ```
 As can be seen in the above example, `icon:GetInfo()` returns an IconInfo, which the table dump looks like this:
-```
+```kotlin
     [ICON_INFO]:  table {
         [__name]: string = ui::ICON_INFO
         [tolua_ubox]:  table {
