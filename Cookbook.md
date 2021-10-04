@@ -1,7 +1,7 @@
 # Playing visual and audio effects
 Often times you might want to create an addon that alerts the user about something using a visual or audio effect.
 The two APIs that seem to work for this is:
-```
+```lua
 -- play effect
 effect.PlayActorEffect(actor, effectName, nodeName, lifeTime, scale, x, y, z)
 -- play audio
@@ -10,7 +10,7 @@ imcSound.PlaySoundEvent(effectName);
 While the authoritative list of available effect and sound effects are unknown, the best we have to work with is the [forkparticle.xml](https://github.com/meldavy/tos-ipf/blob/main/extract/effect.ipf/forkparticle/forkparticle.xml) file.
 
 If we take a look at one of the entries:
-```
+```xml
 <Particle name="F_spin039_sword_orange_reverse_Sawblade_Shield" file="F_spin039_sword_orange_reverse" time="1" scale="5" sound="skl_eff_vibora_sawblade_shield" fadeSound="FALSE" looptime="0.000000" sounddelay="0.100000" paused="NO" rotate="NO" attach="NO" render="NORMAL" color="255;255;255;255" is2D="FALSE" softParticleFactor="5" useReverse="FALSE" preScale="1.0" preScaleXYZ="" useAttach="TRUE" attachNodeName="None"/>
 ```
 Here we see that we can pass in `F_spin039_sword_orange_reverse_Sawblade_Shield` as effectName for `PlayActorEffect`, or `skl_eff_vibora_sawblade_shield` as effectName for `PlaySoundEvent`.
