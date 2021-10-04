@@ -1,3 +1,5 @@
+Contact me through discord! `Mel#0101`
+
 # Table of Contents
 * [Home](https://github.com/meldavy/ipf-documentation/wiki)
 * [Addon development prereqs](https://github.com/meldavy/ipf-documentation/wiki/Addon-Development-Prerequisites-and-Setup)
