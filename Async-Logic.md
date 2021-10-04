@@ -1,5 +1,5 @@
 - [Running asynchronous time based logic](#running-asynchronous-time-based-logic)
-- [`timer`](https://github.com/JTosAddon/JTosAddonWiki/wiki/timer)
+- [`timer`](#--timer---https---githubcom-jtosaddon-jtosaddonwiki-wiki-timer-)
   * [Code example](#code-example)
     + [Advantages](#advantages)
     + [Disadvantages](#disadvantages)
