@@ -8,7 +8,7 @@
   * [Code Example](#code-example)
     + [Advantages](#advantages-1)
     + [Disadvantages](#disadvantages-1)
-- [`ReserveScript(funcName, delay)`](#-reservescript-funcname--delay--)
+- [`ReserveScript(funcName, delay)`](#reservescriptfuncname-delay)
   * [Code Example](#code-example-1)
     + [Advantages](#advantages-2)
     + [Disadvantages](#disadvantages-2)
