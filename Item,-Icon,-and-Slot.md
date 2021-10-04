@@ -151,6 +151,11 @@ You can get GUID of an ItemInfo through:
 invItem:GetIESID()
 ```
 
+You can get Guid of IES Object through `GetIESID()`:
+```lua
+GetIESID(item_obj)
+```
+
 Usually, when you are using GUID, you usually store it for later. (ie: When you drag an equip to a hotkey/slot, you save the GUID in an offline file, so that later when you load it, the slot is pointing to a specific instance of that item through the unique GUID)
 
 You can convert a GUID back into an invItem through:
