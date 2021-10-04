@@ -58,7 +58,7 @@ Looking at the xml file of the Banderilla addon to see some of the more obvious 
 So those were some of my leads.
 
 This lead me to think about "opening" and "closing" of frames:
-```
+```lua
 ui.OpenFrame(uiName);
 ui.CloseFrame(uiName);
 ui.ToggleFrame(uiName);
@@ -66,14 +66,14 @@ ui.ToggleFrame(uiName);
 
 What is the difference between Open, Close, and setting a frame's visibility, and setting a frame's ShowWindow?
 
-```
+```lua
 frame:SetVisible(1);
 frame:SetVisible(0);
 frame:ShowWindow(1);
 frame:ShowWindow(0);
 ```
 
-## Testing results:
+# Testing results:
 `ui.OpenFrame(uiName);` and `ui.CloseFrame(uiName);` is indeed EXACTLY THE SAME as `frame:ShowWindow(1)` and `frame:ShowWindow(0)`. Simply use `ShowWindow()` if you already have a reference to the frame. use `OpenFrame()` and `CloseFrame()` if you don't have a reference to the frame.
 
 `SetVisible()` is slightly different. While `SetVisible(0)` has very similar action to `CloseFrame()`, `SetVisible(1)` works a little differently.
