@@ -117,7 +117,7 @@ Each event type (LBUTTONUP, LBUTTONDOWN, SLIDE, etc) has its own `EventScript` a
 ### Example Usage
 ```lua
 ...
-    local addontimer = frame:CreateOrGetControl("timer", "addontimer", 10, 10);
+    local timer = frame:CreateOrGetControl("timer", "addontimer", 10, 10);
     timer:Stop();
     timer:SetUpdateScript("AUTOAWAKENING_ON_AUTO_ATTEMPT_TIMER_TICK");
     timer:Start(1);
