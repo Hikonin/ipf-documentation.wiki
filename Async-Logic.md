@@ -4,7 +4,7 @@
     + [Advantages](#advantages)
     + [Disadvantages](#disadvantages)
     + [Note](#note)
-- [`FPS_UPDATE`](#-fps-update-)
+- [`FPS_UPDATE`](#fps-update)
   * [Code Example](#code-example)
     + [Advantages](#advantages-1)
     + [Disadvantages](#disadvantages-1)
