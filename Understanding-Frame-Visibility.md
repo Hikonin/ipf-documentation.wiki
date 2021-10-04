@@ -1,6 +1,6 @@
 _As with my other pages, I like to write about my findings in an educational way. This page is also an educational writeup about things I was running into and how I tested and found out about how things worked. For those more interested in a pure documentation writeup, I'll follow up this article with a documentation once I better understand the UI framework._
 
-## Intro
+# Intro
 After completing the Banderilla Addon, which was a learning exercise for me to get familiar with some of the more simple concepts of the TOS UI framework, my next big ambitious project was the AutoAwakening Addon. Here, I wanted to make some big modifications to an existing UI frame (the `itemdungeon` frame, which is the equip awakening window) and add some custom elements and controls.
 
 ![](https://user-images.githubusercontent.com/12102540/134794753-58fecc87-dddc-4ec6-a9e7-1f306429e8e2.png)
@@ -56,6 +56,8 @@ Looking at the xml file of the Banderilla addon to see some of the more obvious 
 2. The banderilla addon's timer was coded so that it only ran when the frame's visibility == 1.
 
 So those were some of my leads.
+
+# Question
 
 This lead me to think about "opening" and "closing" of frames:
 ```lua
