@@ -1,4 +1,6 @@
-- [Running asynchronous time based logic](#running-asynchronous-time-based-logic)
+# Running asynchronous time based logic
+There are a couple known approaches that are used to implement time based logic, each with specific advantages
+
 - [`timer`](#timer)
   * [Code example](#code-example)
     + [Advantages](#advantages)
@@ -17,9 +19,6 @@
     + [Advantages](#advantages-3)
     + [Disadvantages](#disadvantages-3)
 
-
-# Running asynchronous time based logic
-There are a couple known approaches that are used to implement time based logic, each with specific advantages
 # [`timer`](https://github.com/JTosAddon/JTosAddonWiki/wiki/timer)
 A control that is used to trigger a task on a set interval.
 ## Code example
