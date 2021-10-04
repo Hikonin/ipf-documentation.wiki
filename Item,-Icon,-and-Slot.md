@@ -22,8 +22,6 @@ Below are various types of `ItemInfo` objects. These objects are retrieved and u
     [GetAdditionalModifiedString]: function()
     [GetEquipGemExp]: function()
     [GetEquipGemLv]: function()
-    [tolua_ubox]:  table {
-    } // [tolua_ubox]
     [IsAvailableSocket]: function()
     [ApplySocketOption]: function()
     [.set]:  table {
@@ -59,8 +57,6 @@ Below are various types of `ItemInfo` objects. These objects are retrieved and u
     [GetAdditionalModifiedString]: function()
     [GetEquipGemExp]: function()
     [GetEquipGemLv]: function()
-    [tolua_ubox]:  table {
-    } // [tolua_ubox]
     [IsAvailableSocket]: function()
     [ApplySocketOption]: function()
     [.set]:  table {
@@ -87,8 +83,6 @@ Below are various types of `ItemInfo` objects. These objects are retrieved and u
     } // [.get]
     [GetObject]: function()
     [GetEquipGemLv]: function()
-    [tolua_ubox]:  table {
-    } // [tolua_ubox]
     [GetEquipGemExp]: function()
     [GetRegSysTime]: function()
     [.set]:  table {
@@ -103,83 +97,6 @@ Below are various types of `ItemInfo` objects. These objects are retrieved and u
     [GetEquipGemRoastingLv]: function()
     [GetWhereFrom]: function()
 } // [CABINET_ITEM_C]
-
-[EXCHANGE_ITEM_C]:  table {
-    [__name]: string = EXCHANGE_ITEM_C
-    [.get]:  table {
-        [itemID]: function()
-        [count]: function()
-        [type]: function()
-        [tradeType]: function()
-    } // [.get]
-    [GetObject]: function()
-    [GetGUID]: function()
-    [GetEquipGemExp]: function()
-    [IsAvailableSocket]: function()
-    [GetEquipGemLv]: function()
-    [tolua_ubox]:  table {
-    } // [tolua_ubox]
-    [ApplySocketOption]: function()
-    [.set]:  table {
-        [itemID]: function()
-        [count]: function()
-        [type]: function()
-        [tradeType]: function()
-    } // [.set]
-    [GetEquipGemID]: function()
-    [GetEquipGemRoastingLv]: function()
-} // [EXCHANGE_ITEM_C]
-
-[PET_EQUIP_OBJ_INFO]:  table {
-    [__name]: string = gePet::PET_EQUIP_OBJ_INFO
-    [.get]:  table {
-        [emType]: function()
-        [nSlot]: function()
-    } // [.get]
-    [GetObject]: function()
-    [GetEquipGemExp]: function()
-    [IsAvailableSocket]: function()
-    [GetEquipGemLv]: function()
-    [tolua_ubox]:  table {
-    } // [tolua_ubox]
-    [ApplySocketOption]: function()
-    [.set]:  table {
-        [emType]: function()
-        [nSlot]: function()
-    } // [.set]
-    [GetEquipGemID]: function()
-    [GetEquipGemRoastingLv]: function()
-} // [PET_EQUIP_OBJ_INFO]
-
-[MARKET_ITEM_INFO]:  table {
-    [__name]: string = MARKET_ITEM_INFO
-    [.get]:  table {
-        [itemType]: function()
-        [count]: function()
-        [isPrivate]: function()
-        [premuimState]: function()
-    } // [.get]
-    [GetObject]: function()
-    [GetEndTime]: function()
-    [GetSellerCID]: function()
-    [GetEquipGemLv]: function()
-    [GetEquipGemRoastingLv]: function()
-    [GetSellPrice]: function()
-    [GetEquipGemExp]: function()
-    [tolua_ubox]:  table {
-    } // [tolua_ubox]
-    [IsAvailableSocket]: function()
-    [ApplySocketOption]: function()
-    [.set]:  table {
-        [itemType]: function()
-        [count]: function()
-        [isPrivate]: function()
-        [premuimState]: function()
-    } // [.set]
-    [GetEquipGemID]: function()
-    [GetMarketGuid]: function()
-    [IsWatingForRegister]: function()
-} // [MARKET_ITEM_INFO]
 ```
 
 The ItemInfo is a "description" and metadata regarding the item that is currently in context. For example when you pick up a new item from the ground, you can hook to multiple functions, or listen to different events where you interface with `INV_ITEM_INFO_C` type. The exposed getters for each type will give you most information that you need for local context (such as class ID, count, etc)
