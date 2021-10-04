@@ -1,3 +1,23 @@
+- [Running asynchronous time based logic](#running-asynchronous-time-based-logic)
+- [[`timer`](https://github.com/JTosAddon/JTosAddonWiki/wiki/timer)](#--timer---https---githubcom-jtosaddon-jtosaddonwiki-wiki-timer-)
+  * [Code example](#code-example)
+    + [Advantages](#advantages)
+    + [Disadvantages](#disadvantages)
+    + [Note](#note)
+- [`FPS_UPDATE`](#-fps-update-)
+  * [Code Example](#code-example)
+    + [Advantages](#advantages-1)
+    + [Disadvantages](#disadvantages-1)
+- [`ReserveScript(funcName, delay)`](#-reservescript-funcname--delay--)
+  * [Code Example](#code-example-1)
+    + [Advantages](#advantages-2)
+    + [Disadvantages](#disadvantages-2)
+- [`frame:RunUpdateScript(funcName, delay)`](#-frame-runupdatescript-funcname--delay--)
+  * [Code Example](#code-example-2)
+    + [Advantages](#advantages-3)
+    + [Disadvantages](#disadvantages-3)
+
+
 # Running asynchronous time based logic
 There are a couple known approaches that are used to implement time based logic, each with specific advantages
 # [`timer`](https://github.com/JTosAddon/JTosAddonWiki/wiki/timer)
