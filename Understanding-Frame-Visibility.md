@@ -53,12 +53,11 @@ Looking at the xml file of the Banderilla addon to see some of the more obvious 
 </uiframe>
 ```
 1. The banderilla addon had `visible="true"` option enabled
-2. The banderilla addon had `hud="true"` attribute on the frame
-3. The banderilla addon's timer only ran when the frame's visibility == 1.
+2. The banderilla addon's timer was coded so that it only ran when the frame's visibility == 1.
 
 So those were some of my leads.
 
-Secondly were "opening" and "closing" of frames:
+This lead me to think about "opening" and "closing" of frames:
 ```
 ui.OpenFrame(uiName);
 ui.CloseFrame(uiName);
@@ -74,26 +73,17 @@ frame:ShowWindow(1);
 frame:ShowWindow(0);
 ```
 
-And lastly what does `opencheck` do?
-```
-<oencheck scp="NECRONOMICON_HUD_CHECK_OPEN" strarg="necronomicon" numarg="1"/>
-```
+## Testing results:
+`ui.OpenFrame(uiName);` and `ui.CloseFrame(uiName);` is indeed EXACTLY THE SAME as `frame:ShowWindow(1)` and `frame:ShowWindow(0)`. Simply use `ShowWindow()` if you already have a reference to the frame. use `OpenFrame()` and `CloseFrame()` if you don't have a reference to the frame.
 
-From XML side, I knew from looking around first party code that there was a way to set events for open and close:
-```
-	<script OpenScp="ACCOUNTWAREHOUSE_OPEN" CloseScp="ACCOUNTWAREHOUSE_CLOSE"/>
-```
+`SetVisible()` is slightly different. While `SetVisible(0)` has very similar action to `CloseFrame()`, `SetVisible(1)` works a little differently.
 
-So using a combination of a timer control, open script, close script, and oencheck, I decided to find out.
+* Calling `SetVisible(1)` on a frame that has been hidden through `CloseFrame()` or `ShowWindow(0)` does NOT become visible.
+* After a frame is closed, the only way to make it visible again is through `OpenFrame()` or `ShowWindow(1)`
 
-## Testing Methodology
-Based on my experience with the timer control when developing the auto awakening addon, I knew that the timer "stops" automatically when a frame the timer lives in is in some state.
-1. I will create an addon with an empty XML
-2. I will try creating a `/starttimer` command that will begin the timer and print to the dev console every second.
-3. Check to see if timer ticks (I think it shouldn't)
-4. Try calling `ui:GetFrame()` and see if it is nil (My hypothesis says it should be nil)
-5. Try calling `OpenFrame()` and start timer
-6. If timer keeps ti
-6. If timer keeps ticking, call `CloseFrame()`
+However, there is a strange behavior with the `timer` control.
 
-2. I will call 
+The `timer` control only ticks when the frame is visible. However, it can also tick when:
+* Frame is hidden through `CloseFrame()` or `SetVisible(0)`, and then `SetVisible(1)` is called. When this happens, the frame stays invisible, but the timer resumes ticking.
+
+I think this is a trick that can be used to create timers attached to invisible frames.
