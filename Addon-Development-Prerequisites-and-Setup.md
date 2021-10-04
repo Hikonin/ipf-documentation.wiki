@@ -1,5 +1,3 @@
-This page is an extension of the [JTosAddonWiki](https://github-com.translate.goog/JTosAddon/JTosAddonWiki/wiki?_x_tr_sl=ja&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=nui,elem), with my own set of opinions regarding addon development.
-
 # Setting up your development environment
 1. Install an IDE. I recommend [VSCode](https://code.visualstudio.com/) for lightweight IDE, or [IntelliJ](https://www.jetbrains.com/idea/) for full featured IDE.
 2. Check out the [tos-ipf](https://github.com/meldavy/tos-ipf) repository through git. Both of these IDEs have built in VCS integration. The tos-ipf repository contains a dump of kTest server lua and xml files, as well as tools to dump your own. This is where you will find code usages and examples of first-party code. Addon developers do not have good documentation to work with. Thus the best tool we have in our disposal is to search through IMC codebase, which is why I always recommend you to have a ipf dump checked out in your IDE.
