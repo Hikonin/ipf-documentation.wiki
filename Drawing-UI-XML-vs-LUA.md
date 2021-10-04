@@ -104,7 +104,7 @@ When you look at many first party and third party addon.xml files, you may be qu
 <uiframe name="myaddon" x="0" y="0" width="0" height="0">
     <draw drawtitlebar="false"/>
     <option visible="false" alwaysVisible="false" closebutton="false" hideable="false" moveable="true"/>
-    <input hittestframe="true/>
+    <input hittestframe="true"/>
     <layer layerlevel="10"/>
     <controls>
     </controls>
