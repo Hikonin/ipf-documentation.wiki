@@ -188,7 +188,7 @@ Function | Description
 Usually, a `CheckBox` is used together with a `ui.LBUTTONDOWN` event script, where the event script will check the current value through `ctrl:IsChecked()` and toggle the checkbox.
 
 ## RadioButton
-```
+```kotlin
     [CRadioButton]:  table {
         [__name]: string = ui::CRadioButton
         [tolua_ubox]:  table {
@@ -267,7 +267,7 @@ local slot = slotset:GetSlotByIndex(index);
 ```
 
 ### Documentation
-```
+```kotlin
     [CSlotSet]:  table {
         [__name]: string = ui::CSlotSet
         [tolua_ubox]:  table {
@@ -327,7 +327,7 @@ local slot = slotset:GetSlotByIndex(index);
 ```
 
 ### Documentation
-```
+```kotlin
     [CDropList]:  table {
         [__name]: string = ui::CDropList
         [GetSelItemIndex]: function()
@@ -410,7 +410,7 @@ I recommend checking out my [Banderilla addon](https://github.com/meldavy/tos-ad
 
 ## SlideBar
 ### Documentation
-```
+```kotlin
     [CSlideBar]:  table {
         [SetLevel]: function()
         [tolua_ubox]:  table {
@@ -444,7 +444,7 @@ To get something like the `camcon` addon working, I think you will need to decla
 ```
 
 ### Documentation
-```
+```kotlin
     [CGauge]:  table {
         [__name]: string = ui::CGauge
         [tolua_ubox]:  table {
