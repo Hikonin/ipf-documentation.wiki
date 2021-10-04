@@ -11,6 +11,7 @@
 # References
 * [Globals lua dump](https://github.com/meldavy/ipf-documentation/wiki/Tree-of-Savior-lua-Global-dump)
 * [Messages (events) dump](https://github.com/meldavy/ipf-documentation/wiki/Message-(Event)-dump)
+* [Addon Template](https://github.com/meldavy/tos-addons/tree/main/template)
 
 # Learning
 * [Learning the TOS API](https://github.com/meldavy/ipf-documentation/wiki/Learning-the-TOS-API)
