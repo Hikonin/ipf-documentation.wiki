@@ -372,7 +372,7 @@ okBtn:SetClickSound('button_click_stats_ok');
 ```
 
 ### Documentation
-```
+```kotlin
     [CButton]:  table {
         [__name]: string = ui::CButton
         [tolua_ubox]:  table {
