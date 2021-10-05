@@ -168,6 +168,7 @@ Often times you might run into the situation where you have an item type (ClassI
 
 ```lua
 local itemCls = GetClassByType("Item", classID)
+local classID = itemCls.ClassID
 ```
 
 This is also useful when you just want more information about an item, such as if it is an equipment or consumable.
