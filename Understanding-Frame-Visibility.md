@@ -86,6 +86,6 @@ frame:ShowWindow(0);
 However, there is a strange behavior with the `timer` control.
 
 The `timer` control only ticks when the frame is visible. However, it can also tick when:
-* Frame is hidden through `CloseFrame()` or `SetVisible(0)`, and then `SetVisible(1)` is called. When this happens, the frame stays invisible, but the timer resumes ticking.
+* Frame is hidden through `CloseFrame()` or `ShowWindow(0)`, and then `SetVisible(1)` is called. When this happens, the frame stays invisible, but the timer resumes ticking.
 
 I think this is a trick that can be used to create timers attached to invisible frames.
