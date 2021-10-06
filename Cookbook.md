@@ -1,3 +1,10 @@
+# Control Transparency
+```lua
+icon:SetColorTone("00FFFFFF")
+icon:SetColorTone("FFFFFFFF")
+-- First 1 byte hex from 00 - FF sets transparency
+```
+
 # Playing visual and audio effects
 Often times you might want to create an addon that alerts the user about something using a visual or audio effect.
 The two APIs that seem to work for this is:
