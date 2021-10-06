@@ -1,3 +1,15 @@
+# Relative X, Y coordinates based on resolution
+When trying to set position relative to Right side of screen or Bottom side of screen (or even center of screen), you need to do something like `screenWidth - X, xcreenHeight - Y` but width and height are absolute pixel count, while ToS X,Y coord system is based on a relative size.
+
+Thus in the above case, we need to divide width/height by ratio:
+```lua
+    local relativeWidth = ui.GetSceneWidth() / ui.GetRatioWidth();
+    local relativeHeight = ui.GetSceneHeight() / ui.GetRatioHeight();
+    local xPos = relativeWidth - xDisplacement;
+    local yPos = relativeHeight - yDisplacement;
+    frame:SetPos(xPos, yPos);
+```
+
 # Control Transparency
 ```lua
 icon:SetColorTone("00FFFFFF")
