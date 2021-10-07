@@ -43,10 +43,13 @@ In most UI frameworks such as winforms, android, etc, `Invalidate()` is our frie
 To fix this, we want a delayed invalidate:
 
 ```lua
+function DRAW_UI()
     ... ui code stuff
+
     ReserveScript("INVALIDATE_BUTTON()", 0.01);
 
     ....
+end
 
 function INVALIDATE_BUTTON()
     ui.GetFrame('myframe'):GetChildRecursively('button'):Invalidate();
