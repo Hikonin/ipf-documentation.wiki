@@ -38,7 +38,7 @@ Thus we won't need to worry about what we're actually renaming the base function
 Thus, if we are overriding, let's say `ITEM_SANDRA_ONELINE_REVERT_RANDOM_REG_TARGETITEM` as an example:
 
 ```lua
-function MYADDON_ON_INIT
+function MYADDON_ON_INIT()
     MyAddon.SetupHook(MY_NEW_FUNCTION, "ITEM_SANDRA_ONELINE_REVERT_RANDOM_REG_TARGETITEM")
 end
 
