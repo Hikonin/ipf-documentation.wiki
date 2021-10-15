@@ -45,3 +45,37 @@ This was also a quick search:
 function SCR_SHOW_LOCAL_MAP(zoneClassName, useMapFog, showX, showZ)
 		mappicturetemp:SetImage(zoneClassName);
 ```
+
+## Milestone #1: Displaying current map:
+function ADDON_GAME_START(frame)
+    local curMapID = session.GetMapID()
+    local mapCls = GetClassByType("Map", curMapID);
+    local map = frame:GetChild("map")
+    AUTO_CAST(map)
+    map:SetImage(mapCls.ClassName)
+end
+
+# Player position on map
+For this, I saw a message called `MAP_CHARACTER_UPDATE` in both `minimap.lua` and `map.lua` which seemed to place player pos on the map.
+
+I took what seemed important and with a bit of trial and error:
+```lua
+-- on init
+    local my = frame:CreateOrGetControl("picture", "my", 84, 84, ui.LEFT, ui.TOP, 0, 0, 0, 0);
+    AUTO_CAST(my)
+    my:SetImage("minimap_leader")
+
+
+-- on MAP_CHARACTER_UPDATE message
+function TEMPLATE_CHARACTER_UPDATE(frame, msg, argStr, argNum)
+    local myHandle = session.GetMyHandle()
+    local map = frame:GetChild("map");
+    local pos = info.GetPositionInMap(session.GetMyHandle(), map:GetWidth(), map:GetHeight());
+    local my = frame:GetChild("my");
+    AUTO_CAST(my)
+    my:SetOffset(pos.x - my:GetImageWidth() / 2, pos.y - my:GetImageHeight() / 2);
+    local angle = info.GetAngle(myHandle)
+    my:SetAngle(angle);
+    map:Invalidate()
+end
+```
