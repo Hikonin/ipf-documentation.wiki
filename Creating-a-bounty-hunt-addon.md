@@ -37,11 +37,11 @@ end
 ### How to get picture of current map
 This was also a quick search:
 ```lua
-	local mapClsName = GetClassString("Map", mapID, "ClassName");
-	if beforeMapClsName ~= mapClsName then
-		REMOVE_MAP_RECON_PC_ICON(list_gb, {})
-		SCR_SHOW_LOCAL_MAP_RECON(frame, mapClsName, false, 0, 0);
+-- from party.lua
+	local mapCls = GetClassByType("Map", locInfo.mapID);
+	SCR_SHOW_LOCAL_MAP(mapCls.ClassName, true, pos.x, pos.z);
 ...
-
+-- from map.lua
+function SCR_SHOW_LOCAL_MAP(zoneClassName, useMapFog, showX, showZ)
 		mappicturetemp:SetImage(zoneClassName);
 ```
