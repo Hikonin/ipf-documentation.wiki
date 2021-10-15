@@ -46,7 +46,7 @@ function SCR_SHOW_LOCAL_MAP(zoneClassName, useMapFog, showX, showZ)
 		mappicturetemp:SetImage(zoneClassName);
 ```
 
-## Milestone #1: Displaying current map:
+# Milestone #1: Displaying current map:
 function ADDON_GAME_START(frame)
     local curMapID = session.GetMapID()
     local mapCls = GetClassByType("Map", curMapID);
@@ -55,7 +55,7 @@ function ADDON_GAME_START(frame)
     map:SetImage(mapCls.ClassName)
 end
 
-# Player position on map
+### Player position on map
 For this, I saw a message called `MAP_CHARACTER_UPDATE` in both `minimap.lua` and `map.lua` which seemed to place player pos on the map.
 
 I took what seemed important and with a bit of trial and error:
@@ -77,5 +77,52 @@ function TEMPLATE_CHARACTER_UPDATE(frame, msg, argStr, argNum)
     local angle = info.GetAngle(myHandle)
     my:SetAngle(angle);
     map:Invalidate()
+end
+```
+
+### How to find all adjacent maps of current map 
+So for this, I had to use a combination of stuff. First, `function MAP_MAKE_NPC_LIST(frame, mapprop, npclist, statelist, questIESlist, questPropList, mapWidth, mapHeight, offsetX, offsetY)` in map.lua had a lot of clues.
+
+`MAP_MAKE_NPC_LIST` showed me how to get a list of "NPC"s given a mapID, and within those outputs were map warp markers as well.
+
+This method also calls `SET_MAP_MONGEN_NPC_INFO` in `lib_uiscp.lua`, which also contains a lot of clues we need.
+
+```
+function SET_MAP_MONGEN_NPC_INFO(picture, mapprop, WorldPos, MonProp, npclist, statelist, questIESlist)
+    ...
+    local iconOverride = MonProp:GetMinimapIcon();
+end
+```
+
+Basically this shows that a MonProp object contains icon image name.
+Then through trial and error, printing stuff to console, and matching what I was visually seeing in the game, I found out that `iconName == 'minimap_portal' or iconName == 'minimap_erosion'` are map warps.
+
+Thus putting all this together, given a mapID, I can get the mongens of a map, filter out all mongens that are warps to other maps, and then get the name of the NPC (which would be the name of the map it leads to). This was based on `worldmap2_minimap.lua` sourcecode:
+```lua
+function WORLDMAP2_MINIMAP_NPC_INFO_ADD(frame, monProp, count)
+    ...
+    local npcName = monProp:GetName()
+end
+```
+
+Given the name of the npc, we can reverse lookup the Class of the object to get a classID. Full code looks like below:
+
+```lua
+function MyAddon.GetAdjacentMaps(self, mapName)
+    local adjacentMaps = {}
+    local mapprop = geMapTable.GetMapProp(mapName);
+    local mongens = mapprop.mongens;
+    local cnt = mongens:Count();
+    for i = 0 , cnt - 1 do
+        local MonProp = mongens:Element(i);
+        local iconName = MonProp:GetMinimapIcon()
+        if (iconName == 'minimap_portal' or iconName == 'minimap_erosion') then
+            local name = MonProp:GetName()
+            local mapCls = GetClassByStrProp("Map", "Name", name);
+            local clsName = TryGetProp(mapCls, "ClassName", "None");
+            adjacentMaps[clsName] = 1
+        end
+    end
+    return adjacentMaps
 end
 ```
