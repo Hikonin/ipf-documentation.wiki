@@ -21,3 +21,4 @@
 * [Learning about Frame Visibility](https://github.com/meldavy/ipf-documentation/wiki/Understanding-Frame-Visibility)
 * [Things I still want to learn](https://github.com/meldavy/ipf-documentation/wiki/Things-to-still-learn)
 * [Dumb ACUtil Bug!!! Must read!!!](https://github.com/meldavy/ipf-documentation/wiki/ACUtil-bug!!!)
+* [Creating a Bounty Hunt Addon](https://github.com/meldavy/ipf-documentation/wiki/Creating-a-bounty-hunt-addon)
