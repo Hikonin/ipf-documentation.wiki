@@ -17,3 +17,5 @@ All functions are stored with the function name as a key, and its value being a 
 local originalFunctionReference = global_map[FUNCTION_NAME_1]
 global_map[FUNCTION_NAME_1] = MyFunction
 ```
+
+With such mechanism, we can hook into existing function calls, or even change them completely.
